@@ -8,7 +8,7 @@ A responsive static site with biography, selected publications, education, resea
 
 - `index.html`: profile, biography, education, and experience.
 - `site.js`: publication entries, author order, links, citations, and a keyboard-accessible overview viewer.
-- `style.css`: layout and responsive styles. Publication figures occupy about 44% of each desktop row; mobile figures span the content width.
+- `style.css`: layout and responsive styles. Typography follows the Trebuchet MS/Helvetica academic style of the reference homepage, with a consistent 16px body scale, 1.5 line spacing, a 1280px page width, and larger overview figures. Mobile figures span the content width.
 - `assets/`: profile image and paper figures.
 
 Preview locally with `python3 -m http.server 8765` and open http://127.0.0.1:8765.
