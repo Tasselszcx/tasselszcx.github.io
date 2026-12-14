@@ -1,18 +1,25 @@
 # Chenxu Zhang · Academic Homepage
 
-Personal academic homepage: https://tasselszcx.github.io/
+[Visit the homepage](https://tasselszcx.github.io/)
 
-A responsive static site with biography, selected publications, education, research experience, and open-source contributions.
+A static academic homepage with recent news, selected papers, research experience, education and open-source work. GitHub Pages serves the repository root on the main branch.
 
 ## Editing
 
-- `index.html`: profile, biography, education, and experience.
-- `site.js`: publication entries, author order, links, citations, and a keyboard-accessible overview viewer.
-- `style.css`: layout and responsive styles. Typography follows the Trebuchet MS/Helvetica academic style of the reference homepage, with a consistent 16px body scale, 1.5 line spacing, a 1280px page width, and larger overview figures. Mobile figures span the content width.
-- `assets/`: profile image and paper figures.
+- Edit the profile, news, roles, education and projects in `index.html`.
+- Add selected publications to the start of the `papers` array in `site.js`. Use author order from the published manuscript and mark equal contributors with a trailing asterisk. The figure viewer and BibTeX are generated from these records.
+- Update the corresponding version strings in the HTML when changing CSS or JavaScript.
+- Preview locally with `python3 -m http.server 8765`. No build step is required.
 
-Preview locally with `python3 -m http.server 8765` and open http://127.0.0.1:8765.
+## Credits
 
-GitHub Pages publishes the root of the `main` branch. No build step is required.
+The layout grew from an academic homepage inspired by [Rosy Cheng](https://rosy0912.github.io/). The landscape drawing and monogram are local SVG assets. Source Serif 4 is self-hosted under the [SIL Open Font License](assets/fonts/OFL.txt). See [logo sources](assets/logos/README.md).
 
-Layout inspired by https://rosy0912.github.io/. Paper figures are credited through links to their original papers. SkillLens and HEART-Bench thumbnails use the original paper overview figures. The profile avatar was supplied by Chenxu Zhang.
+The overview figures come from the respective authors’ original papers, as linked on the site.
+
+- [MinCPSD](https://arxiv.org/html/2612.17933v1), Jiahui Li et al., Figure 3
+- [TeachRSI²](https://arxiv.org/html/2611.38690v1), Ke He et al., Figure 2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), unmodified
+- [SkillLifeBench](https://arxiv.org/html/2610.35215v1), Chenxu Zhang et al., Figure 1
+- [MCGPO](https://arxiv.org/html/2610.13755v1), Chenxu Zhang et al., Figure 2
+- [SkillLens](https://arxiv.org/html/2608.10775v2), Zhou Liu et al., visual skill card overview
+- [HEART-Bench](https://arxiv.org/html/2605.30058v2), Weihan Peng et al., Figure 2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), unmodified

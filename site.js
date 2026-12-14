@@ -1,36 +1,171 @@
+// Publication metadata is kept in author order. Asterisks indicate equal contribution.
 const papers = [
-  {id:'2610.35215', title:'SkillLifeBench: Benchmarking Security Across the Lifecycle of Agent Skills', authors:['Chenxu Zhang','Zhou Liu','Wu Xin','Wentao Zhang'], badge:'Preprint · 2026', image:'life.png', dimensions:[2032,1368], alt:'SkillLifeBench overview: paired runtime and lifecycle evaluation', description:'Evaluating whether agent skills remain secure as implementations, interfaces, runtime state, compositions, and versions change.', code:'https://github.com/Tasselszcx/SkillLifeBench', key:'zhang2026skilllifebench'},
-  {id:'2610.13755', title:'Matched-Context Group Policy Optimization for LLM Agent Training', authors:['Chenxu Zhang','Yaorui Shi','Wenlong Zhang','Jianchao Tan','Zihan Wang','Yiming Cheng'], badge:'Preprint · 2026', image:'mcgpo.png', dimensions:[2047,974], alt:'MCGPO framework for context matching, verification, and policy optimization', description:'Constructing evidence-weighted local action preferences from matched contexts to train long-horizon language model agents.', key:'zhang2026mcgpo'},
-  {id:'2608.10775', title:'SkillLens: Visual Skill Cards for Retrieval-Augmented GUI Action Prediction and On-Policy Distillation', authors:['Zhou Liu*','Chenxu Zhang*','Ligang Huang','Zeli Su','Zewei Pan','Changhang Tian','Zhaoyang Han','Xing Chen','Yuanfeng Song','Wentao Zhang'], badge:'Preprint · 2026', image:'skilllens-overview.png', dimensions:[2030,1156], alt:'Original SkillLens overview: visual skill card construction, runtime retrieval, and CardDistill on-policy distillation', description:'Turning interaction experience into visual skill cards for GUI action prediction and training students that run without retrieval.', key:'liu2026skilllens'},
-  {id:'2605.30058', title:'HEART-Bench: Do LLMs Make Persona-Consistent Decisions?', authors:['Weihan Peng*','Chenxu Zhang*','Qianao Wang','Yuling Shi','Heng Lian','Qihong Mao','Jiahao Pang','Chunliang Feng','Bowen Li','Xiaodong Gu'], badge:'Preprint · 2026', image:'heart-overview.png', dimensions:[2020,969], alt:'Original HEART-Bench overview: character and scenario construction, expert validation, and evaluation instance generation', description:'A benchmark for memory-grounded persona-consistent decisions, using psychologically grounded characters and expert-reviewed scenarios.', code:'https://github.com/peng-weihan/HEART-BENCH', key:'peng2026heartbench'},
+  {
+    id:'2612.17933', month:'Dec 2026', key:'li2026mincpsd',
+    title:'MinCPSD: Distillation of a Black-Box Model into a Thinking Model with Minimal Contrastive On-Policy Self-Distillation',
+    authors:['Jiahui Li*','Chenxu Zhang*','Jin Lu','Fei Dou'],
+    image:'mincpsd-overview.svg', dimensions:[3579,1038],
+    alt:'A teacher diagnoses a failed attempt. The student compares guidance against a control note during self-distillation.',
+    description:'A black-box teacher identifies where a student’s reasoning went wrong. The student uses a short hint to learn from its own attempts without seeing the teacher’s full solution.',
+    code:'https://github.com/jimmylihui/MinCPSD'
+  },
+  {
+    id:'2611.38690', month:'Nov 2026', key:'he2026teachrsi2',
+    title:'TeachRSI²: Learning Structured Visual Relations for Multimodal Agent Self-Improvement',
+    authors:['Ke He*','Yonghan Peng*','Chenxu Zhang*','Xiang Zhang','ZePing Tian','Yuejia Li','Zihan Tan','Qishun Yang','Bin Yang'],
+    image:'teachrsi2-overview.png', dimensions:[1423,772],
+    alt:'TeachRSI² alternates between improving the agent harness and training the model on verified visual examples.',
+    description:'Teacher feedback helps an agent revise its instructions and programs. Training on different views of each task then teaches the model which answers should change and which should stay the same.'
+  },
+  {id:'2610.35215', title:'SkillLifeBench: Benchmarking Security Across the Lifecycle of Agent Skills', authors:['Chenxu Zhang','Zhou Liu','Wu Xin','Wentao Zhang'], month:'Oct 2026', image:'life.png', dimensions:[2032,1368], alt:'SkillLifeBench overview: paired runtime and lifecycle evaluation', description:'A web agent can choose a patched skill and still run an older version. SkillLifeBench checks what actually ran and whether the agent completed the task safely.', code:'https://github.com/Tasselszcx/SkillLifeBench', key:'zhang2026skilllifebench'},
+  {id:'2610.13755', title:'Matched-Context Group Policy Optimization for LLM Agent Training', authors:['Chenxu Zhang','Yaorui Shi','Wenlong Zhang','Jianchao Tan','Zihan Wang','Yiming Cheng'], month:'Oct 2026', image:'mcgpo.png', dimensions:[2047,974], alt:'MCGPO framework for context matching, verification, and policy optimization', description:'MCGPO compares actions taken in similar states at similar stages of a task. It uses outcomes from other rollouts to learn which action to prefer.', key:'zhang2026mcgpo'},
+  {id:'2608.10775', title:'SkillLens: Visual Skill Cards for Retrieval-Augmented GUI Action Prediction and On-Policy Distillation', authors:['Zhou Liu*','Chenxu Zhang*','Ligang Huang','Zeli Su','Zewei Pan','Changhang Tian','Zhaoyang Han','Xing Chen','Yuanfeng Song','Wentao Zhang'], month:'Aug 2026', image:'skilllens-overview.png', dimensions:[2030,1156], alt:'Original SkillLens overview: visual skill card construction, runtime retrieval, and CardDistill on-policy distillation', description:'Visual skill cards pair instructions with screenshots. A teacher uses the cards during training so the student can act without retrieving them at inference time.', key:'liu2026skilllens'},
+  {id:'2605.30058', title:'HEART-Bench: Do LLMs Make Persona-Consistent Decisions?', authors:['Weihan Peng*','Chenxu Zhang*','Qianao Wang','Yuling Shi','Heng Lian','Qihong Mao','Jiahao Pang','Chunliang Feng','Bowen Li','Xiaodong Gu'], month:'May 2026', image:'heart-overview.png', dimensions:[2020,969], alt:'Original HEART-Bench overview: character and scenario construction, expert validation, and evaluation instance generation', description:'Can an agent use a character’s memories to predict what they would do next? HEART-Bench tests 11 characters across 64 scenarios while keeping their personality profiles hidden.', code:'https://github.com/peng-weihan/HEART-BENCH', key:'peng2026heartbench'},
 ];
-const escapeHTML = text => text.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.querySelector('#papers').innerHTML = papers.map(p=>{
-  const bib=`@article{${p.key},\n  title={${p.title}},\n  author={${p.authors.map(a=>a.replace('*','')).join(' and ')}},\n  journal={arXiv preprint arXiv:${p.id}},\n  year={2026},\n  url={https://arxiv.org/abs/${p.id}}\n}`;
-  return `<article class="paper"><div class="paper-image"><span class="badge${p.accepted?' accepted':''}">${p.badge}</span><button class="overview-button" type="button" data-overview="${p.id}" aria-label="Enlarge overview: ${escapeHTML(p.title)}"><img src="assets/${p.image}" alt="${escapeHTML(p.alt)}" loading="lazy" width="${p.dimensions[0]}" height="${p.dimensions[1]}"></button><span class="zoom-hint">Click to enlarge</span></div><div class="paper-content"><h3 class="paper-title"><a href="https://arxiv.org/abs/${p.id}">${escapeHTML(p.title)}</a></h3><p class="authors">${p.authors.map(a=>a.includes('Chenxu Zhang')?`<strong>${escapeHTML(a)}</strong>`:escapeHTML(a)).join(', ')}</p><p class="paper-desc">${escapeHTML(p.description)}</p><div class="paper-links"><a href="https://arxiv.org/abs/${p.id}">Paper</a><a href="https://arxiv.org/pdf/${p.id}">PDF</a>${p.code?`<a href="${p.code}">Code</a>`:''}<button class="bib-button" data-paper="${p.id}" type="button">Copy BibTeX</button><span class="bib-status" id="status-${p.id}" role="status"></span></div><details class="bib-details"><summary>Show citation</summary><pre id="bib-${p.id}">${escapeHTML(bib)}</pre></details></div></article>`;
-}).join('');
-document.querySelectorAll('.bib-button').forEach(button=>button.addEventListener('click',async()=>{
- const status=document.getElementById(`status-${button.dataset.paper}`);
- try {await navigator.clipboard.writeText(document.getElementById(`bib-${button.dataset.paper}`).textContent);status.textContent='Copied';setTimeout(()=>status.textContent='',2500);}
- catch {document.getElementById(`bib-${button.dataset.paper}`).parentElement.open=true;status.textContent='Select the citation below to copy.';}
-}));
-const links=[...document.querySelectorAll('.nav-links a')];
-if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>{const active=a.hash===`#${entry.target.id}`;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}}),{rootMargin:'-15% 0px -65% 0px'});document.querySelectorAll('main section').forEach(s=>observer.observe(s));}
 
-const overviewDialog = document.createElement('dialog');
-overviewDialog.className = 'overview-dialog';
-overviewDialog.setAttribute('aria-labelledby', 'overview-title');
-overviewDialog.innerHTML = '<div class="dialog-header"><h2 id="overview-title"></h2><button class="dialog-close" type="button" aria-label="Close overview">Close ×</button></div><img class="dialog-image" alt="">';
-document.body.append(overviewDialog);
-document.querySelectorAll('.overview-button').forEach(button => button.addEventListener('click', () => {
-  const paper = papers.find(p => p.id === button.dataset.overview);
-  overviewDialog.querySelector('h2').textContent = paper.title;
-  const fullImage = overviewDialog.querySelector('img');
-  fullImage.src = `assets/${paper.image}`;
-  fullImage.alt = paper.alt;
-  overviewDialog.showModal();
-}));
-overviewDialog.querySelector('.dialog-close').addEventListener('click', () => overviewDialog.close());
-overviewDialog.addEventListener('click', event => {
-  if (event.target === overviewDialog) overviewDialog.close();
+const escapeHTML = value => value.replace(/[&<>"']/g, ch => ({
+  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+})[ch]);
+
+function citation(paper) {
+  const title = paper.title.replace('TeachRSI²', 'TeachRSI{$^2$}');
+  return [
+    '@article{' + paper.key + ',',
+    '  title={{' + title + '}},',
+    '  author={' + paper.authors.map(a => a.replace('*', '')).join(' and ') + '},',
+    '  journal={arXiv preprint arXiv:' + paper.id + '},',
+    '  year={2026},',
+    '  url={https://arxiv.org/abs/' + paper.id + '}',
+    '}'
+  ].join('\n');
+}
+
+function authorName(author) {
+  const name = escapeHTML(author.replace('*', ''));
+  const mark = author.endsWith('*') ? '<sup>*</sup>' : '';
+  return name === 'Chenxu Zhang' ? '<strong>' + name + mark + '</strong>' : name + mark;
+}
+
+const paperList = document.querySelector('#papers');
+const icon = {
+  expand: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7m-3 9H4v-6m0 6 7-7"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>'
+};
+
+paperList.innerHTML = papers.map(p => {
+  const title = escapeHTML(p.title);
+  const paperUrl = 'https://arxiv.org/abs/' + p.id;
+  return `<article class="paper" id="${p.key}">
+    <div class="paper-image">
+      <button class="overview-button" type="button" data-overview="${p.id}" aria-label="Enlarge overview: ${title}">
+        <img src="assets/${p.image}" alt="${escapeHTML(p.alt)}" loading="lazy" width="${p.dimensions[0]}" height="${p.dimensions[1]}">
+        <span class="zoom" aria-hidden="true">${icon.expand}</span>
+      </button>
+    </div>
+    <div class="paper-content">
+      <p class="paper-date"><span>Preprint</span> · ${p.month}</p>
+      <h3 class="paper-title"><a href="${paperUrl}">${title}</a></h3>
+      <p class="authors">${p.authors.map(authorName).join(', ')}</p>
+      <p class="paper-desc">${escapeHTML(p.description)}</p>
+      <div class="paper-links">
+        <a href="${paperUrl}">Paper</a>
+        <a href="https://arxiv.org/pdf/${p.id}">PDF</a>
+        ${p.code ? `<a href="${p.code}">Code</a>` : ''}
+        <button class="citation-toggle" type="button" aria-expanded="false" aria-controls="cite-${p.key}">BibTeX</button>
+      </div>
+    </div>
+    <div class="citation" id="cite-${p.key}" hidden>
+      <div class="citation-top"><span>Bibliographic citation</span><button type="button" class="copy">${icon.copy} Copy BibTeX</button></div>
+      <pre tabindex="0">${escapeHTML(citation(p))}</pre>
+      <span class="copy-status" role="status"></span>
+    </div>
+  </article>`;
+}).join('');
+
+paperList.querySelectorAll('.citation-toggle').forEach(button => {
+  button.addEventListener('click', () => {
+    const box = document.getElementById(button.getAttribute('aria-controls'));
+    box.hidden = !box.hidden;
+    button.setAttribute('aria-expanded', String(!box.hidden));
+  });
 });
+
+paperList.querySelectorAll('.copy').forEach(button => {
+  button.addEventListener('click', async () => {
+    const box = button.closest('.citation');
+    const status = box.querySelector('.copy-status');
+    const pre = box.querySelector('pre');
+    try {
+      await navigator.clipboard.writeText(pre.textContent);
+      status.textContent = 'Citation copied.';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(pre);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Citation selected. Use your browser’s Copy command.';
+    }
+    setTimeout(() => { status.textContent = ''; }, 3000);
+  });
+});
+
+const dialog = document.createElement('dialog');
+dialog.className = 'overview-dialog';
+dialog.setAttribute('aria-labelledby', 'overview-title');
+dialog.innerHTML = '<div class="dialog-header"><h2 id="overview-title"></h2><button type="button" aria-label="Close overview">×</button></div><img alt=""><a class="open-original" target="_blank" rel="noopener">View full-size image</a>';
+document.body.append(dialog);
+paperList.querySelectorAll('.overview-button').forEach(button => {
+  button.addEventListener('click', () => {
+    const paper = papers.find(p => p.id === button.dataset.overview);
+    dialog.querySelector('h2').textContent = paper.title;
+    dialog.querySelector('img').src = 'assets/' + paper.image;
+    dialog.querySelector('img').alt = paper.alt;
+    dialog.querySelector('.open-original').href = 'assets/' + paper.image;
+    dialog.showModal();
+  });
+});
+dialog.querySelector('button').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', e => {
+  if (e.target !== dialog) return;
+  const r = dialog.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+});
+
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('.nav');
+const links = [...document.querySelectorAll('.nav-links a')];
+const sections = links.map(a => document.getElementById(a.hash.slice(1)));
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('is-open', open);
+}
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+document.addEventListener('click', e => {
+  if (!nav.contains(e.target) || e.target.closest('a')) setMenu(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+function updateSection() {
+  const end = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2;
+  let current = sections.filter(s => s.getBoundingClientRect().top < 130).pop() || sections[0];
+  if (end) {
+    const target = sections.find(section => '#' + section.id === location.hash);
+    const top = target?.getBoundingClientRect().top;
+    current = target && top >= 0 && top < window.innerHeight ? target : sections.at(-1);
+  }
+  links.forEach(link => {
+    const active = link.hash === '#' + current.id;
+    if (active && !link.hasAttribute('aria-current')) link.setAttribute('aria-current', 'location');
+    else if (!active) link.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll', updateSection, {passive:true});
+window.addEventListener('hashchange', updateSection);
+window.addEventListener('resize', updateSection);
+window.addEventListener('load', updateSection);
+updateSection();

@@ -3,82 +3,150 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Chenxu Zhang (张宸旭), Imperial College London. Research in agentic reinforcement learning, on-policy distillation, and agent harnesses.">
+  <meta name="description" content="Chenxu Zhang (张宸旭), Imperial College London and Meituan LongCat. Research on reinforcement learning for agents, on-policy distillation and agent harnesses.">
   <meta name="theme-color" content="#ffffff">
-  <meta property="og:title" content="Chenxu Zhang | Academic Homepage">
-  <meta property="og:description" content="Agentic RL · On-Policy Distillation · Agent Harness">
-  <title>Chenxu Zhang | Academic Homepage</title>
+  <meta property="og:title" content="Chenxu Zhang · 张宸旭">
+  <meta property="og:description" content="Research, publications and open-source projects in agentic reinforcement learning and on-policy distillation.">
+  <title>Chenxu Zhang · 张宸旭</title>
   <link rel="canonical" href="https://tasselszcx.github.io/">
   <meta property="og:url" content="https://tasselszcx.github.io/">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261120-typography">
-  <script src="site.js?v=20261209-publications" defer></script>
+  <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=20261214-2">
+  <script src="site.js?v=20261214-2" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
-    <nav class="nav" aria-label="Main navigation">
-      <a class="home" href="#about">Homepage</a>
-      <div class="nav-links">
-        <a href="#about">About Me</a>
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="home" href="#top" aria-label="Chenxu Zhang, home"><img src="assets/favicon.svg?v=2" width="48" height="34" alt=""></a>
+      <button class="menu" type="button" aria-controls="sections" aria-expanded="false">Menu
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M3 8H21M3 16H21"/></svg>
+      </button>
+      <div class="nav-links" id="sections">
+        <a href="#about">About</a>
+        <a href="#news">News</a>
         <a href="#publications">Publications</a>
-        <a href="#education">Education</a>
         <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
         <a href="#open-source">Open Source</a>
       </div>
     </nav>
   </header>
-  <div class="layout">
+
+  <div class="layout wrap">
     <aside class="profile" aria-label="Profile">
-      <img class="avatar" src="assets/profile-avatar.jpeg" alt="Chenxu's profile avatar" width="190" height="190">
-      <h1>Chenxu Zhang <span class="name-cn" lang="zh-CN">张宸旭</span></h1>
-      <p class="profile-focus"><span>Agentic RL</span><br><span>On-Policy Distillation</span><br><span>Agent Harness</span></p>
-      <div class="affiliation">
-        <div class="affiliation-row"><span class="icon-tile affiliation-imperial"><img class="brand-icon affiliation-logo" src="assets/logos/imperial.svg" alt="" aria-hidden="true" width="22" height="22"></span><span>Imperial College London</span></div>
-        <div class="affiliation-row"><span class="icon-tile affiliation-longcat"><img class="brand-icon affiliation-logo" src="assets/logos/longcat.svg" alt="" aria-hidden="true" width="28" height="28"></span><span>Meituan LongCat</span></div>
+      <img class="avatar" src="assets/profile-avatar.jpeg" alt="Chenxu Zhang’s avatar" width="180" height="180">
+      <div class="identity">
+        <h1>Chenxu Zhang</h1>
+        <p class="name-cn" lang="zh-CN">张宸旭</p>
+        <p class="profile-focus"><span>Agentic RL</span> <span>On-Policy Distillation</span> <span>Agent Harnesses</span></p>
       </div>
-      <ul class="contact-list">
-        <li><a class="contact-link contact-email" href="mailto:cz3625@ic.ac.uk"><span class="icon-tile"><img class="brand-icon" src="assets/logos/email.svg" alt="" aria-hidden="true" width="28" height="28"></span><span>Email</span></a></li>
-        <li><a class="contact-link contact-github" href="https://github.com/Tasselszcx"><span class="icon-tile"><img class="brand-icon" src="assets/logos/github.svg" alt="" aria-hidden="true" width="28" height="28"></span><span>GitHub</span></a></li>
-        <li><a class="contact-link contact-scholar" href="https://scholar.google.com/citations?user=gBtvdO8AAAAJ&amp;hl=en"><span class="icon-tile"><img class="brand-icon" src="assets/logos/googlescholar.svg" alt="" aria-hidden="true" width="28" height="28"></span><span>Google Scholar</span></a></li>
-        <li><a class="contact-link contact-rednote" href="https://www.xiaohongshu.com/user/profile/66eaf504000000001d030537"><span class="icon-tile"><img class="brand-icon" src="assets/logos/xiaohongshu-app.png" alt="" aria-hidden="true" width="28" height="28"></span><span>Xiaohongshu</span></a></li>
-      </ul>
-      <a class="email-address" href="mailto:cz3625@ic.ac.uk">cz3625@ic.ac.uk</a>
+      <div class="profile-info">
+        <ul class="affiliations">
+          <li><a href="https://www.imperial.ac.uk/"><img src="assets/logos/imperial.svg" alt="">Imperial College London</a></li>
+          <li><a href="https://longcat.ai/"><img class="cat" src="assets/logos/longcat.svg" alt="">Meituan LongCat</a></li>
+        </ul>
+        <ul class="contacts">
+          <li><a href="mailto:cz3625@ic.ac.uk" aria-label="Email Chenxu at cz3625@ic.ac.uk"><img src="assets/logos/email.svg" alt="">cz3625@ic.ac.uk</a></li>
+          <li><a href="https://github.com/Tasselszcx"><img src="assets/logos/github.svg" alt="">GitHub</a></li>
+          <li><a href="https://scholar.google.com/citations?user=gBtvdO8AAAAJ&amp;hl=en"><img src="assets/logos/googlescholar.svg" alt="">Google Scholar</a></li>
+          <li><a href="https://www.xiaohongshu.com/user/profile/66eaf504000000001d030537"><img class="rednote" src="assets/logos/xiaohongshu-app.png" alt="">Xiaohongshu</a></li>
+        </ul>
+      </div>
     </aside>
 
     <main id="main">
       <section id="about" class="about">
-        <h2><span aria-hidden="true">👋</span> About Me</h2>
-        <p>Hi, I'm <strong>Chenxu Zhang</strong> (张宸旭). I am an MSc student in <strong>Applied Machine Learning at Imperial College London</strong> and an <strong>Agentic RL intern at Meituan LongCat</strong>. I received my bachelor's degree in Intelligent Manufacturing Engineering from Tongji University.</p>
-        <p>My research focuses on <strong>agentic reinforcement learning, on-policy distillation, and agent harnesses</strong>. I am interested in how agents learn from interaction, reuse experience as skills, and improve the workflows around language models. My recent work also studies the reliability, security, and evaluation of these systems.</p>
-        <p>Previously, I interned at <strong>PKU OpenDCAI</strong>, working on agent workflows and skills, and at <strong>Momenta</strong> and <strong>Siemens</strong>. I also contribute to <a href="https://github.com/datawhalechina/hello-agents">Hello-Agents</a>, an open-source tutorial on building agents from scratch.</p>
-        <p class="contact-note">Feel free to reach out by <a href="mailto:cz3625@ic.ac.uk">email</a> to discuss research and collaboration.</p>
+        <div>
+          <h2>About Me</h2>
+          <p>I’m Chenxu, an <strong>Agentic RL intern</strong> at <a href="#experience">Meituan LongCat</a>. I studied Applied Machine Learning at <a href="#education">Imperial College London</a> after earning my bachelor’s degree at Tongji University.</p>
+          <p>I study how agents learn from their own mistakes. My work spans <strong>reinforcement learning</strong>, <strong>on-policy distillation</strong> and the tools and instructions that guide an agent’s decisions.</p>
+          <p class="invitation">I’m always happy to <a href="mailto:cz3625@ic.ac.uk">discuss research or collaborations</a>.</p>
+        </div>
+        <img class="landscape" src="assets/landscape.svg" alt="" width="470" height="224">
+      </section>
+
+      <section id="news">
+        <div class="section-heading"><h2>News</h2></div>
+        <ol class="news">
+          <li><time datetime="2026-12-11">Dec 11, 2026</time><div>We released <a href="https://arxiv.org/abs/2612.17933">MinCPSD</a> and its <a href="https://github.com/jimmylihui/MinCPSD">code</a> for learning from failed reasoning with short hints.</div></li>
+          <li><time datetime="2026-12-08">Dec 8, 2026</time><div><a href="https://arxiv.org/abs/2612.13254">Spec2Repo</a> tests whether coding agents can build working software from a specification.</div></li>
+          <li><time datetime="2026-12-03">Dec 3, 2026</time><div>In <a href="https://arxiv.org/abs/2612.05569">See, Plan, Act</a>, we ask how to reward a good plan when a GUI agent clicks the wrong button.</div></li>
+          <li><time datetime="2026-11-28">Nov 28, 2026</time><div><a href="https://arxiv.org/abs/2611.38690">TeachRSI²</a> trains multimodal agents on increasingly difficult views of the same task.</div></li>
+        </ol>
       </section>
 
       <section id="publications">
-        <div class="section-heading"><h2><span aria-hidden="true">📝</span> Publications</h2><a class="section-link" href="https://scholar.google.com/citations?user=gBtvdO8AAAAJ&amp;hl=en">Google Scholar </a></div>
-        <p class="section-note">Selected papers. <span class="equal">*</span> denotes equal contribution.</p>
+        <div class="section-heading"><h2>Publications</h2><a href="https://scholar.google.com/citations?user=gBtvdO8AAAAJ&amp;hl=en">Google Scholar</a></div>
+        <p class="section-note">Selected papers <span aria-hidden="true">·</span> <b>*</b> Equal contribution</p>
         <div id="papers"></div>
       </section>
 
-      <section id="education">
-        <h2><span aria-hidden="true">🎓</span> Education</h2>
-        <div class="entry"><div class="entry-top"><h3>Imperial College London</h3><span class="date">Sep. 2025 – Nov. 2026</span></div><p>MSc in Applied Machine Learning</p></div>
-        <div class="entry"><div class="entry-top"><h3>Tongji University</h3><span class="date">Sep. 2021 – Jul. 2025</span></div><p>BEng in Intelligent Manufacturing Engineering</p></div>
+      <section id="experience">
+        <div class="section-heading"><h2>Research &amp; Experience</h2></div>
+        <div class="entries">
+          <article class="entry">
+            <div class="org-logo longcat"><img src="assets/logos/longcat.svg" alt=""></div>
+            <div>
+              <div class="entry-top"><h3><a href="https://longcat.ai/">Meituan LongCat</a></h3><span class="date">Jun 2026 – Present</span></div>
+              <p class="role">Agentic Reinforcement Learning Intern</p>
+              <p>I train agents on multi-turn tasks and study how to assign credit to individual actions in <a href="https://arxiv.org/abs/2610.13755">MCGPO</a>. I also work on NPU kernel optimization and on CreativeBench2.0, which tests whether research agents can improve algorithms.</p>
+            </div>
+          </article>
+          <article class="entry">
+            <div class="org-logo opendcai"><img src="assets/logos/opendcai.png" alt=""></div>
+            <div>
+              <div class="entry-top"><h3><a href="https://github.com/OpenDCAI">PKU OpenDCAI</a></h3><span class="date">Dec 2025 – May 2026</span></div>
+              <p class="role">Agent Harness Intern <span>·</span> In collaboration with ByteDance</p>
+              <p>I contributed <a href="https://github.com/OpenDCAI/TrajWeave/pull/8">workflow orchestration</a> and <a href="https://github.com/OpenDCAI/TrajWeave/pull/9">reusable skills</a> to TrajWeave. I also worked on visual skill cards and on-policy distillation for GUI agents in <a href="https://arxiv.org/abs/2608.10775">SkillLens</a>.</p>
+            </div>
+          </article>
+          <div class="earlier">
+            <article class="entry compact">
+              <div class="org-logo momenta"><img src="assets/logos/momenta-mark.png" alt=""></div>
+              <div><h3><a href="https://www.momenta.cn/">Momenta</a></h3><p class="role">Agent Intern</p></div>
+            </article>
+            <article class="entry compact">
+              <div class="org-logo siemens"><img src="assets/logos/siemens.svg" alt=""></div>
+              <div><h3><a href="https://www.siemens.com/">Siemens</a></h3><p class="role">LLM Algorithm Intern</p></div>
+            </article>
+          </div>
+        </div>
       </section>
 
-      <section id="experience">
-        <h2><span aria-hidden="true">💻</span> Research &amp; Experience</h2>
-        <div class="entry"><div class="entry-top"><h3>Meituan LongCat</h3><span class="date">Jun. 2026 – Present</span></div><p class="role">Agentic Reinforcement Learning Intern</p><ul class="entry-details"><li>Long-horizon agent training and infrastructure, including multi-turn GRPO in interactive environments.</li><li>Agent-driven NPU kernel optimization with generation, correctness checks, and external evaluation.</li><li>Research-agent evaluation through CreativeBench2.0, with controlled algorithm changes and held-out evaluation.</li></ul></div>
-        <div class="entry"><div class="entry-top"><h3>PKU OpenDCAI</h3><span class="date">Dec. 2025 – May 2026</span></div><p class="role">Agent Harness Intern · Collaboration with ByteDance</p><ul class="entry-details"><li>Agent workflow construction with LangGraph, tool routing, and reusable skills for multi-step tasks.</li><li>Visual skill learning and on-policy distillation for GUI agents.</li></ul></div>
-        <div class="earlier"><span class="muted">Earlier internships</span><p><strong>Momenta</strong> · Agent Intern<br><strong>Siemens</strong> · LLM Algorithm Intern</p></div>
+      <section id="education">
+        <div class="section-heading"><h2>Education</h2></div>
+        <div class="entries">
+          <article class="entry compact">
+            <div class="org-logo imperial"><img src="assets/logos/imperial.svg" alt=""></div>
+            <div><div class="entry-top"><h3><a href="https://www.imperial.ac.uk/">Imperial College London</a></h3><span class="date">Sep 2025 – Nov 2026</span></div><p class="role">MSc in Applied Machine Learning</p></div>
+          </article>
+          <article class="entry compact">
+            <div class="org-logo tongji"><img src="assets/logos/tongji-badge.png" alt=""></div>
+            <div><div class="entry-top"><h3><a href="https://www.tongji.edu.cn/">Tongji University</a></h3><span class="date">Sep 2021 – Jul 2025</span></div><p class="role">BEng in Intelligent Manufacturing Engineering</p></div>
+          </article>
+        </div>
       </section>
 
       <section id="open-source">
-        <h2><span aria-hidden="true">🌱</span> Open Source</h2>
-        <div class="entry"><div class="entry-top"><h3><a href="https://github.com/datawhalechina/hello-agents">Hello-Agents </a></h3><span class="date">Sep. – Nov. 2025</span></div><p class="role">Core Contributor · Datawhale</p><p>An open-source guide to building agents from scratch. I contributed end-to-end training examples for SFT, reward modeling, and GRPO, as well as a Dify tutorial covering task routing and tool integration.</p><a class="text-link" href="https://github.com/datawhalechina/hello-agents">Explore the project </a></div>
+        <div class="section-heading"><h2>Open Source</h2><a href="https://github.com/Tasselszcx">GitHub profile</a></div>
+        <div class="entries">
+          <article class="entry project">
+            <div class="org-logo project-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 11q10-4 19 2 8-6 19-2v27q-10-4-19 2-9-6-19-2zM24 13v27"/><path d="M10 18q5-1 9 1m-9 6q5-1 9 1m10-7q4-2 9-1m-9 8q4-2 9-1"/></svg></div>
+            <div><h3><a href="https://github.com/Tasselszcx/opd-rl-research">OPD / RL Research</a></h3><p>I wrote <a href="https://tasselszcx.github.io/opd-rl-research/reading-notes/">Chinese reading notes</a> on 11 papers about on-policy distillation and reinforcement learning with verifiable rewards. The repository includes code for studying how a fixed teacher guides a student at different stages of training.</p></div>
+          </article>
+          <article class="entry project">
+            <div class="org-logo project-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="10" width="28" height="28" rx="5"/><rect x="17" y="17" width="14" height="14" rx="2"/><path d="M17 5v5m7-5v5m7-5v5M17 38v5m7-5v5m7-5v5M5 17h5m-5 7h5m-5 7h5m28-14h5m-5 7h5m-5 7h5"/></svg></div>
+            <div><h3><a href="https://github.com/Tasselszcx/AKO-NPU">AKO-NPU</a></h3><p>An agent that profiles Ascend NPU kernels, proposes code changes and benchmarks each revision on hardware.</p></div>
+          </article>
+          <article class="entry project">
+            <div class="org-logo datawhale"><img src="assets/logos/datawhale.png" alt=""></div>
+            <div><div class="entry-top"><h3><a href="https://github.com/datawhalechina/hello-agents">Hello-Agents</a></h3><span class="date">Sep – Nov 2025</span></div><p class="role">Core Contributor <span>·</span> Datawhale</p><p>I wrote the <a href="https://github.com/datawhalechina/hello-agents/pull/119">Extra03 tutorial</a> on building an agent with Dify and contributed training examples for supervised fine-tuning, reward modeling and GRPO.</p></div>
+          </article>
+        </div>
       </section>
-      <footer><p>© 2026 Chenxu Zhang <span>Last updated: December 2026</span></p><a href="#about">Back to top</a></footer>
+      <footer><span>© 2026 Chenxu Zhang <span class="updated">· Updated December 2026</span></span><a href="#top">Back to top</a></footer>
     </main>
   </div>
 </body>
