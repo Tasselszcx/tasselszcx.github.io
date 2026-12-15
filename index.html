@@ -12,8 +12,8 @@
   <meta property="og:url" content="https://tasselszcx.github.io/">
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261214-2">
-  <script src="site.js?v=20261214-2" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261215-2">
+  <script src="site.js?v=20261215-2" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -24,11 +24,11 @@
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M3 8H21M3 16H21"/></svg>
       </button>
       <div class="nav-links" id="sections">
-        <a href="#about">About</a>
+        <a href="#about">About Me</a>
         <a href="#news">News</a>
-        <a href="#publications">Publications</a>
-        <a href="#experience">Experience</a>
         <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#publications">Publications</a>
         <a href="#open-source">Open Source</a>
       </div>
     </nav>
@@ -38,14 +38,13 @@
     <aside class="profile" aria-label="Profile">
       <img class="avatar" src="assets/profile-avatar.jpeg" alt="Chenxu Zhang’s avatar" width="180" height="180">
       <div class="identity">
-        <h1>Chenxu Zhang</h1>
-        <p class="name-cn" lang="zh-CN">张宸旭</p>
-        <p class="profile-focus"><span>Agentic RL</span> <span>On-Policy Distillation</span> <span>Agent Harnesses</span></p>
+        <h1>Chenxu Zhang <span lang="zh-CN">张宸旭</span></h1>
+        <p class="profile-focus">Agentic RL Intern</p>
       </div>
       <div class="profile-info">
         <ul class="affiliations">
-          <li><a href="https://www.imperial.ac.uk/"><img src="assets/logos/imperial.svg" alt="">Imperial College London</a></li>
           <li><a href="https://longcat.ai/"><img class="cat" src="assets/logos/longcat.svg" alt="">Meituan LongCat</a></li>
+          <li><a href="https://www.imperial.ac.uk/"><img src="assets/logos/imperial.svg" alt="">Imperial College London</a></li>
         </ul>
         <ul class="contacts">
           <li><a href="mailto:cz3625@ic.ac.uk" aria-label="Email Chenxu at cz3625@ic.ac.uk"><img src="assets/logos/email.svg" alt="">cz3625@ic.ac.uk</a></li>
@@ -58,40 +57,56 @@
 
     <main id="main">
       <section id="about" class="about">
-        <div>
-          <h2>About Me</h2>
-          <p>I’m Chenxu, an <strong>Agentic RL intern</strong> at <a href="#experience">Meituan LongCat</a>. I studied Applied Machine Learning at <a href="#education">Imperial College London</a> after earning my bachelor’s degree at Tongji University.</p>
-          <p>I study how agents learn from their own mistakes. My work spans <strong>reinforcement learning</strong>, <strong>on-policy distillation</strong> and the tools and instructions that guide an agent’s decisions.</p>
-          <p class="invitation">I’m always happy to <a href="mailto:cz3625@ic.ac.uk">discuss research or collaborations</a>.</p>
+        <div class="section-heading"><h2><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-5L17 3l4 4L9 19zM14 6l4 4M5 15l4 4"/><path class="accent" d="M13 20h8"/></svg>About Me</h2></div>
+        <p>I’m <strong>Chenxu Zhang</strong>, an Agentic RL intern at <a href="#experience">Meituan LongCat</a>. I studied Applied Machine Learning at <a href="#education">Imperial College London</a> after earning my BEng in Intelligent Manufacturing Engineering at <a href="https://www.tongji.edu.cn/">Tongji University</a>.</p>
+        <p>My research focuses on how agents learn from experience. At <a href="https://github.com/OpenDCAI">PKU OpenDCAI</a>, I worked on agent workflows and visual skills with collaborators at ByteDance. I also interned at Momenta and Siemens.</p>
+        <div class="interests">
+          <div>
+            <h3>Research Interests</h3>
+            <ul>
+              <li><a href="#zhang2026mcgpo">Agentic RL</a> — Assigning credit across long sequences of actions.</li>
+              <li><a href="#li2026mincpsd">On-policy distillation</a> — Learning from feedback on a model’s own attempts.</li>
+              <li><a href="#he2026teachrsi2">Agent harnesses</a> — Building tools and reusable skills for reliable agents.</li>
+            </ul>
+          </div>
+          <img class="landscape" src="assets/landscape.svg" alt="" width="470" height="224">
         </div>
-        <img class="landscape" src="assets/landscape.svg" alt="" width="470" height="224">
+        <p class="invitation">I’m happy to <a href="mailto:cz3625@ic.ac.uk">discuss research and collaborations</a>.</p>
       </section>
 
       <section id="news">
-        <div class="section-heading"><h2>News</h2></div>
+        <div class="section-heading"><h2><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h11v14H5a3 3 0 0 1-3-3V9h2m11 11h4a2 2 0 0 0 2-2V4h-6v12a2 2 0 0 0 2 2M7 13h5m-5 3h5"/><path class="accent" d="M7 9h5"/></svg>News</h2></div>
         <ol class="news">
-          <li><time datetime="2026-12-11">Dec 11, 2026</time><div>We released <a href="https://arxiv.org/abs/2612.17933">MinCPSD</a> and its <a href="https://github.com/jimmylihui/MinCPSD">code</a> for learning from failed reasoning with short hints.</div></li>
+          <li><time datetime="2026-12-11">Dec 11, 2026</time><div>We released <a href="https://arxiv.org/abs/2612.17933">MinCPSD</a>, a way to teach reasoning models with short hints. <a href="https://github.com/jimmylihui/MinCPSD">[Code]</a></div></li>
           <li><time datetime="2026-12-08">Dec 8, 2026</time><div><a href="https://arxiv.org/abs/2612.13254">Spec2Repo</a> tests whether coding agents can build working software from a specification.</div></li>
           <li><time datetime="2026-12-03">Dec 3, 2026</time><div>In <a href="https://arxiv.org/abs/2612.05569">See, Plan, Act</a>, we ask how to reward a good plan when a GUI agent clicks the wrong button.</div></li>
           <li><time datetime="2026-11-28">Nov 28, 2026</time><div><a href="https://arxiv.org/abs/2611.38690">TeachRSI²</a> trains multimodal agents on increasingly difficult views of the same task.</div></li>
         </ol>
       </section>
 
-      <section id="publications">
-        <div class="section-heading"><h2>Publications</h2><a href="https://scholar.google.com/citations?user=gBtvdO8AAAAJ&amp;hl=en">Google Scholar</a></div>
-        <p class="section-note">Selected papers <span aria-hidden="true">·</span> <b>*</b> Equal contribution</p>
-        <div id="papers"></div>
+      <section id="education">
+        <div class="section-heading"><h2><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 4 12 0v-6"/><path class="accent" d="M22 9v7m-1 2 1-2 1 2"/></svg>Education</h2></div>
+        <div class="entries">
+          <article class="entry compact">
+            <div class="org-logo imperial"><img src="assets/logos/imperial.svg" alt=""></div>
+            <div><div class="entry-top"><h3><a href="https://www.imperial.ac.uk/">Imperial College London</a></h3><span class="date">Sep 2025 – Nov 2026</span></div><p class="role">MSc in Applied Machine Learning</p></div>
+          </article>
+          <article class="entry compact">
+            <div class="org-logo tongji"><img src="assets/logos/tongji-badge.png" alt=""></div>
+            <div><div class="entry-top"><h3><a href="https://www.tongji.edu.cn/">Tongji University</a></h3><span class="date">Sep 2021 – Jul 2025</span></div><p class="role">BEng in Intelligent Manufacturing Engineering</p></div>
+          </article>
+        </div>
       </section>
 
       <section id="experience">
-        <div class="section-heading"><h2>Research &amp; Experience</h2></div>
+        <div class="section-heading"><h2><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8.5 7V5a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v2M3 12q9 4 18 0"/><path class="accent" d="M12 13v3"/></svg>Research Experience</h2></div>
         <div class="entries">
           <article class="entry">
             <div class="org-logo longcat"><img src="assets/logos/longcat.svg" alt=""></div>
             <div>
               <div class="entry-top"><h3><a href="https://longcat.ai/">Meituan LongCat</a></h3><span class="date">Jun 2026 – Present</span></div>
               <p class="role">Agentic Reinforcement Learning Intern</p>
-              <p>I train agents on multi-turn tasks and study how to assign credit to individual actions in <a href="https://arxiv.org/abs/2610.13755">MCGPO</a>. I also work on NPU kernel optimization and on CreativeBench2.0, which tests whether research agents can improve algorithms.</p>
+              <p>I study credit assignment for multi-turn agents in <a href="https://arxiv.org/abs/2610.13755">MCGPO</a>, build agents that optimize NPU kernels, and evaluate algorithmic improvements in CreativeBench2.0.</p>
             </div>
           </article>
           <article class="entry">
@@ -99,7 +114,7 @@
             <div>
               <div class="entry-top"><h3><a href="https://github.com/OpenDCAI">PKU OpenDCAI</a></h3><span class="date">Dec 2025 – May 2026</span></div>
               <p class="role">Agent Harness Intern <span>·</span> In collaboration with ByteDance</p>
-              <p>I contributed <a href="https://github.com/OpenDCAI/TrajWeave/pull/8">workflow orchestration</a> and <a href="https://github.com/OpenDCAI/TrajWeave/pull/9">reusable skills</a> to TrajWeave. I also worked on visual skill cards and on-policy distillation for GUI agents in <a href="https://arxiv.org/abs/2608.10775">SkillLens</a>.</p>
+              <p>I contributed <a href="https://github.com/OpenDCAI/TrajWeave/pull/8">workflow orchestration</a> and <a href="https://github.com/OpenDCAI/TrajWeave/pull/9">reusable skills</a> to TrajWeave and worked on visual skill cards for GUI agents in <a href="https://arxiv.org/abs/2608.10775">SkillLens</a>.</p>
             </div>
           </article>
           <div class="earlier">
@@ -115,26 +130,24 @@
         </div>
       </section>
 
-      <section id="education">
-        <div class="section-heading"><h2>Education</h2></div>
-        <div class="entries">
-          <article class="entry compact">
-            <div class="org-logo imperial"><img src="assets/logos/imperial.svg" alt=""></div>
-            <div><div class="entry-top"><h3><a href="https://www.imperial.ac.uk/">Imperial College London</a></h3><span class="date">Sep 2025 – Nov 2026</span></div><p class="role">MSc in Applied Machine Learning</p></div>
-          </article>
-          <article class="entry compact">
-            <div class="org-logo tongji"><img src="assets/logos/tongji-badge.png" alt=""></div>
-            <div><div class="entry-top"><h3><a href="https://www.tongji.edu.cn/">Tongji University</a></h3><span class="date">Sep 2021 – Jul 2025</span></div><p class="role">BEng in Intelligent Manufacturing Engineering</p></div>
-          </article>
+      <section id="publications">
+        <div class="section-heading"><h2><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/><path class="accent" d="M5 9q2-.5 4 .5M5 12q2-.5 4 .5"/><path d="M15 9.5q2-1 4-.5m-4 3.5q2-1 4-.5"/></svg>Selected Publications</h2><a href="https://scholar.google.com/citations?user=gBtvdO8AAAAJ&amp;hl=en" aria-label="Full publication list on Google Scholar">Full list<span> on Google Scholar</span></a></div>
+        <div class="paper-tools">
+          <p class="section-note"><b>*</b> Equal contribution</p>
+          <div class="view-switch" role="group" aria-label="Publication view">
+            <button type="button" aria-pressed="true" aria-controls="papers" data-view="figures"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.75" y="3.25" width="16.5" height="13.5" rx="2"/><path d="m2 14 5-5 3 3 2-2 6 5"/><circle cx="13" cy="7.25" r="1.1"/></svg>Figures</button>
+            <button type="button" aria-pressed="false" aria-controls="papers" data-view="list"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 5h12M6 10h12M6 15h12M2 5h.5M2 10h.5M2 15h.5"/></svg>List</button>
+          </div>
         </div>
+        <div id="papers"></div>
       </section>
 
       <section id="open-source">
-        <div class="section-heading"><h2>Open Source</h2><a href="https://github.com/Tasselszcx">GitHub profile</a></div>
+        <div class="section-heading"><h2><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5"/><path class="accent" d="m14 4-4 16"/></svg>Open Source</h2><a href="https://github.com/Tasselszcx">GitHub profile</a></div>
         <div class="entries">
           <article class="entry project">
             <div class="org-logo project-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 11q10-4 19 2 8-6 19-2v27q-10-4-19 2-9-6-19-2zM24 13v27"/><path d="M10 18q5-1 9 1m-9 6q5-1 9 1m10-7q4-2 9-1m-9 8q4-2 9-1"/></svg></div>
-            <div><h3><a href="https://github.com/Tasselszcx/opd-rl-research">OPD / RL Research</a></h3><p>I wrote <a href="https://tasselszcx.github.io/opd-rl-research/reading-notes/">Chinese reading notes</a> on 11 papers about on-policy distillation and reinforcement learning with verifiable rewards. The repository includes code for studying how a fixed teacher guides a student at different stages of training.</p></div>
+            <div><h3><a href="https://github.com/Tasselszcx/opd-rl-research">OPD / RL Research</a></h3><p>I wrote <a href="https://tasselszcx.github.io/opd-rl-research/reading-notes/">Chinese notes on 11 papers</a> about on-policy distillation and reinforcement learning with verifiable rewards. My experiments explore how a fixed teacher guides a student at different stages of training.</p></div>
           </article>
           <article class="entry project">
             <div class="org-logo project-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="10" width="28" height="28" rx="5"/><rect x="17" y="17" width="14" height="14" rx="2"/><path d="M17 5v5m7-5v5m7-5v5M17 38v5m7-5v5m7-5v5M5 17h5m-5 7h5m-5 7h5m28-14h5m-5 7h5m-5 7h5"/></svg></div>

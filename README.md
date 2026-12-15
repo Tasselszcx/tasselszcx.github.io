@@ -7,13 +7,13 @@ A static academic homepage with recent news, selected papers, research experienc
 ## Editing
 
 - Edit the profile, news, roles, education and projects in `index.html`.
-- Add selected publications to the start of the `papers` array in `site.js`. Use author order from the published manuscript and mark equal contributors with a trailing asterisk. The figure viewer and BibTeX are generated from these records.
+- Add selected publications to the start of the `papers` array in `site.js`. Use author order from the published manuscript and mark equal contributors with a trailing asterisk. The figure viewer, compact list and BibTeX are generated from these records. Research interests in the introduction link to article IDs derived from each paper’s key.
 - Update the corresponding version strings in the HTML when changing CSS or JavaScript.
 - Preview locally with `python3 -m http.server 8765`. No build step is required.
 
 ## Credits
 
-The layout grew from an academic homepage inspired by [Rosy Cheng](https://rosy0912.github.io/). The landscape drawing and monogram are local SVG assets. Source Serif 4 is self-hosted under the [SIL Open Font License](assets/fonts/OFL.txt). See [logo sources](assets/logos/README.md).
+The academic layout draws inspiration from [Rosy Cheng](https://rosy0912.github.io/) and [Guanting Dong](https://dongguanting.github.io/). The landscape drawing and monogram are local SVG assets. Source Serif 4 is self-hosted under the [SIL Open Font License](assets/fonts/OFL.txt). See [logo sources](assets/logos/README.md).
 
 The overview figures come from the respective authors’ original papers, as linked on the site.
 

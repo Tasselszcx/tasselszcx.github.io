@@ -48,6 +48,10 @@ function authorName(author) {
 
 const paperList = document.querySelector('#papers');
 const icon = {
+  paper: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h6"/></svg>',
+  pdf: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>',
+  code: '<img src="assets/logos/github.svg" alt="" width="15" height="15">',
+  cite: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H7c-1 0-2 1-2 3v3q0 3-3 3 3 0 3 3v3c0 2 1 3 2 3h2M15 3h2c1 0 2 1 2 3v3q0 3 3 3-3 0-3 3v3c0 2-1 3-2 3h-2"/></svg>',
   expand: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7m-3 9H4v-6m0 6 7-7"/></svg>',
   copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>'
 };
@@ -63,16 +67,16 @@ paperList.innerHTML = papers.map(p => {
       </button>
     </div>
     <div class="paper-content">
-      <p class="paper-date"><span>Preprint</span> · ${p.month}</p>
       <h3 class="paper-title"><a href="${paperUrl}">${title}</a></h3>
       <p class="authors">${p.authors.map(authorName).join(', ')}</p>
-      <p class="paper-desc">${escapeHTML(p.description)}</p>
+      <p class="paper-date"><em>arXiv preprint</em> <span aria-hidden="true">·</span> ${p.month}</p>
       <div class="paper-links">
-        <a href="${paperUrl}">Paper</a>
-        <a href="https://arxiv.org/pdf/${p.id}">PDF</a>
-        ${p.code ? `<a href="${p.code}">Code</a>` : ''}
-        <button class="citation-toggle" type="button" aria-expanded="false" aria-controls="cite-${p.key}">BibTeX</button>
+        <a href="${paperUrl}">${icon.paper}Paper</a>
+        <a href="https://arxiv.org/pdf/${p.id}">${icon.pdf}PDF</a>
+        ${p.code ? `<a href="${p.code}">${icon.code}Code</a>` : ''}
+        <button class="citation-toggle" type="button" aria-expanded="false" aria-controls="cite-${p.key}">${icon.cite}BibTeX</button>
       </div>
+      <p class="paper-desc">${escapeHTML(p.description)}</p>
     </div>
     <div class="citation" id="cite-${p.key}" hidden>
       <div class="citation-top"><span>Bibliographic citation</span><button type="button" class="copy">${icon.copy} Copy BibTeX</button></div>
@@ -81,6 +85,17 @@ paperList.innerHTML = papers.map(p => {
     </div>
   </article>`;
 }).join('');
+
+const viewButtons = document.querySelectorAll('.view-switch button');
+function switchView(view) {
+  paperList.classList.toggle('list-view', view === 'list');
+  viewButtons.forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.view === view));
+  });
+}
+viewButtons.forEach(button => {
+  button.addEventListener('click', () => switchView(button.dataset.view));
+});
 
 paperList.querySelectorAll('.citation-toggle').forEach(button => {
   button.addEventListener('click', () => {
