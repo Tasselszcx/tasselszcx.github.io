@@ -6,7 +6,7 @@ A static academic homepage with recent news, selected papers, research experienc
 
 ## Editing
 
-- Edit the profile, news, roles, education and projects in `index.html`.
+- Edit the profile, news, roles, education and projects in `index.html`. Add news at the top of `#news-list` in reverse chronological order. The six newest items appear by default, and the archive count is automatic.
 - Add selected publications to the start of the `papers` array in `site.js`. Use author order from the published manuscript and mark equal contributors with a trailing asterisk. The figure viewer, compact list and BibTeX are generated from these records. Research interests in the introduction link to article IDs derived from each paper’s key.
 - Update the corresponding version strings in the HTML when changing CSS or JavaScript.
 - Preview locally with `python3 -m http.server 8765`. No build step is required.

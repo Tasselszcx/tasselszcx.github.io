@@ -1,3 +1,23 @@
+const newsList = document.getElementById('news-list');
+const newsToggle = document.querySelector('.news-toggle');
+const recentCount = 6;
+const earlierUpdates = [...newsList.children].slice(recentCount);
+if (earlierUpdates.length) {
+  function setNewsExpanded(expanded) {
+    earlierUpdates.forEach(row => { row.hidden = !expanded; });
+    newsList.children[recentCount - 1].classList.toggle('latest-end', !expanded);
+    newsToggle.setAttribute('aria-expanded', String(expanded));
+    newsToggle.querySelector('span').textContent = expanded
+      ? 'Show recent only'
+      : 'View all ' + newsList.children.length + ' updates';
+  }
+  newsToggle.hidden = false;
+  setNewsExpanded(false);
+  newsToggle.addEventListener('click', () => {
+    setNewsExpanded(newsToggle.getAttribute('aria-expanded') !== 'true');
+  });
+}
+
 // Publication metadata is kept in author order. Asterisks indicate equal contribution.
 const papers = [
   {
