@@ -40,7 +40,7 @@ ul, ol { padding:0; list-style:none }
 .masthead { position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--rule) }
 
 .nav, .layout { display:grid; grid-template-columns:var(--side) minmax(0,1fr); column-gap:var(--gutter) }
-.nav { min-height:var(--header); align-items:center }
+.nav { grid-template-columns:var(--side) minmax(0,1fr) auto; min-height:var(--header); align-items:center }
 .home { display:flex; align-items:center; width:fit-content }
 .home img { width:2.8rem; height:auto }
 .nav-links { display:flex; align-self:stretch; align-items:stretch; gap:clamp(1.45rem,2.65vw,2.65rem) }
@@ -49,12 +49,15 @@ ul, ol { padding:0; list-style:none }
 .nav-links a[aria-current], .nav-links a:hover { color:var(--blue) }
 .nav-links a[aria-current]::after { transform:scaleX(1) }
 .menu { display:none }
+.language { display:inline-flex; align-items:center; justify-content:center; gap:.38rem; min-width:3.9rem; min-height:2.65rem; padding-inline:.15rem; color:var(--blue); font:600 .9rem/1.3 var(--ui) }
+.language:hover span { text-decoration:underline; text-underline-offset:.24em }
+.language svg { flex:none }
 .layout { padding-top:clamp(1.65rem,2.4vw,2.25rem) }
 .profile { align-self:start; position:sticky; top:calc(var(--header) + 2rem); padding-top:.15rem; color:var(--ink); min-width:0 }
 .avatar { width:10.8rem; height:auto; aspect-ratio:1; object-fit:cover; padding:4px; border-radius:50%; border:1px solid var(--line); margin-bottom:1.05rem }
 h1, h2, h3 { font-family:var(--serif); font-weight:650; color:var(--ink); line-height:1.22 }
 h1 { font-size:1.62rem; letter-spacing:-.038em; margin-bottom:.35rem }
-h1 span { font-family:"Songti SC",STSong,SimSun,serif; display:inline-block; font-size:1.02rem; font-weight:600; letter-spacing:.06em; margin-left:.08rem; color:#53647b; white-space:nowrap }
+html[lang=en] h1 span[lang=zh-CN], html[lang=zh-CN] h1 span[lang=en] { font-family:"Songti SC",STSong,SimSun,serif; display:inline-block; font-size:1.02rem; font-weight:600; letter-spacing:.06em; margin-left:.08rem; color:#53647b; white-space:nowrap }
 .profile-focus { color:var(--muted); font-size:.98rem; margin-bottom:1rem }
 .profile-info a { display:flex; width:fit-content; max-width:100%; align-items:center; gap:.66rem; padding:.31rem 0; color:var(--body); font-size:.945rem; line-height:1.52 }
 .profile-info a:hover { color:var(--blue) }
@@ -175,12 +178,26 @@ body:has(dialog[open]) { overflow:hidden }
 .paper-tools button, .paper-links a, .paper-links button { touch-action:manipulation }
 footer { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin:2.6rem 0 1rem; padding:1.2rem 0; border-top:1px solid var(--line); font-size:.875rem; color:var(--muted) }
 
+/* Chinese typesetting keeps paper titles and author lists in the original serif. */
+html[lang=zh-CN] { --text:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif }
+html[lang=zh-CN] body { font-size:1rem; line-height:1.78 }
+html[lang=zh-CN] h1 { display:flex; align-items:baseline; flex-wrap:wrap; column-gap:.38rem; letter-spacing:.04em }
+html[lang=zh-CN] h1 span[lang=en] { order:1; font-family:var(--serif); letter-spacing:-.02em; font-weight:500 }
+html[lang=zh-CN] .section-heading h2, html[lang=zh-CN] .interests h3 { letter-spacing:.025em }
+html[lang=zh-CN] .nav-links a { font-size:.92rem; font-weight:500 }
+html[lang=zh-CN] .news li { grid-template-columns:8.4rem minmax(0,1fr); line-height:1.7 }
+html[lang=zh-CN] .news time { font-size:.87rem; line-height:1.9 }
+html[lang=zh-CN] .entry p, html[lang=zh-CN] .interests li, html[lang=zh-CN] .paper-desc { line-height:1.75 }
+html[lang=zh-CN] .entry .role, html[lang=zh-CN] .paper-date em { font-style:normal }
+html[lang=zh-CN] .authors { font-family:Georgia,"Times New Roman",serif }
+html[lang=zh-CN] .paper-links, html[lang=zh-CN] .view-switch button { font-size:.85rem }
+
 @media (max-width:72rem) {
   :root { --side:12.7rem; --gutter:2rem }
   .wrap { width:calc(100% - 3rem) }
-  .nav-links { gap:1.5rem; justify-content:space-between }
+  .nav-links { gap:1rem; justify-content:space-between }
   h1 { font-size:1.46rem }
-  h1 span { font-size:.96rem }
+  html[lang=en] h1 span[lang=zh-CN], html[lang=zh-CN] h1 span[lang=en] { font-size:.96rem }
   .avatar { width:9.95rem }
   .profile-info a { font-size:.9rem; gap:.57rem }
   .interests { grid-template-columns:minmax(0,1fr) 23%; gap:.45rem }
@@ -190,13 +207,13 @@ footer { display:flex; justify-content:space-between; align-items:center; gap:1r
   :root { --header:3.5rem }
   .wrap { width:min(100% - 2.8rem,50rem) }
   .layout { display:block; padding-top:1.5rem }
-  .nav { grid-template-columns:auto 1fr; gap:2rem }
+  .nav { grid-template-columns:auto 1fr auto; gap:1.3rem }
   .nav-links { gap:1rem }
   .nav-links a { font-size:.93rem }
   .profile { position:static; display:grid; grid-template-columns:6.4rem minmax(0,1fr); align-items:center; gap:.6rem 1.5rem; padding-bottom:1.5rem; margin-bottom:1.65rem; border-bottom:1px solid var(--line) }
   .avatar { grid-row:1/3; margin:0; width:6.4rem }
   h1 { font-size:1.67rem; margin-bottom:.22rem }
-  h1 span { font-size:1.06rem }
+  html[lang=en] h1 span[lang=zh-CN], html[lang=zh-CN] h1 span[lang=en] { font-size:1.06rem }
   .profile-focus { margin:0 }
   .profile-info { display:grid; gap:.45rem }
   .profile-info ul { display:flex; flex-wrap:wrap; width:100%; margin:0; padding:0; gap:.45rem 1.15rem; border:0 }
@@ -210,7 +227,8 @@ footer { display:flex; justify-content:space-between; align-items:center; gap:1r
 @media (max-width:45rem) {
   .wrap { width:calc(100% - 2.4rem) }
   body { font-size:1rem }
-  .nav { display:flex; justify-content:space-between }
+  .nav { display:flex; gap:1.25rem }
+  .home { margin-right:auto }
   .home img { width:2.5rem }
   .menu { display:flex; gap:.45rem; align-items:center; padding:.6rem 0; color:var(--ink); font-size:.95rem }
   .nav-links { display:none; position:absolute; inset:100% 0 auto; padding:.5rem 1.2rem .95rem; background:white; border-bottom:1px solid var(--line); box-shadow:0 8px 12px #162f4b09 }
@@ -221,7 +239,7 @@ footer { display:flex; justify-content:space-between; align-items:center; gap:1r
   .profile { grid-template-columns:5.5rem minmax(0,1fr); column-gap:1.05rem; row-gap:.85rem; padding-bottom:1.25rem; margin-bottom:1.55rem }
   .avatar { width:5.5rem; grid-row:1 }
   h1 { font-size:1.5rem }
-  h1 span { font-size:.98rem }
+  html[lang=en] h1 span[lang=zh-CN], html[lang=zh-CN] h1 span[lang=en] { font-size:.98rem }
   .profile-info { grid-column:1/-1; gap:.78rem }
   .profile-info .contacts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.64rem .65rem }
   .profile-info .affiliations { gap:.6rem 1rem }
@@ -236,6 +254,8 @@ footer { display:flex; justify-content:space-between; align-items:center; gap:1r
   .landscape { width:6.65rem; position:absolute; right:0; top:-1.12rem }
   .interests li { margin-top:.34rem }
   .news li { grid-template-columns:6.1rem minmax(0,1fr); gap:.75rem; padding:.35rem 0 }
+  html[lang=zh-CN] .news li { grid-template-columns:7.4rem minmax(0,1fr); gap:.55rem }
+  html[lang=zh-CN] .news time { font-size:.81rem; line-height:1.8 }
   .news li::after { top:.88rem }
   .news time { padding:.1rem 0 0 .95rem; font-size:.86rem; line-height:1.4; white-space:nowrap }
   section + section { margin-top:1.9rem }

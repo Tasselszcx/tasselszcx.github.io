@@ -12,70 +12,74 @@
   <meta property="og:url" content="https://tasselszcx.github.io/">
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261215-news">
-  <script src="site.js?v=20261215-news" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261215-lang1">
+  <script src="site.js?v=20261215-lang1" defer></script>
 </head>
 <body id="top">
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main" data-zh="跳至正文">Skip to content</a>
   <header class="masthead">
-    <nav class="nav wrap" aria-label="Main navigation">
-      <a class="home" href="#top" aria-label="Chenxu Zhang, home"><img src="assets/favicon.svg?v=2" width="48" height="34" alt=""></a>
-      <button class="menu" type="button" aria-controls="sections" aria-expanded="false">Menu
+    <nav class="nav wrap" aria-label="Main navigation" data-zh-label="主导航">
+      <a class="home" href="#top" aria-label="Chenxu Zhang, home" data-zh-label="张宸旭，返回首页"><img src="assets/favicon.svg?v=2" width="48" height="34" alt=""></a>
+      <button class="menu" type="button" aria-controls="sections" aria-expanded="false"><span data-zh="菜单">Menu</span>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M3 8H21M3 16H21"/></svg>
       </button>
       <div class="nav-links" id="sections">
-        <a href="#about">About Me</a>
-        <a href="#news">News</a>
-        <a href="#education">Education</a>
-        <a href="#experience">Experience</a>
-        <a href="#publications">Publications</a>
-        <a href="#open-source">Open Source</a>
+        <a href="#about" data-zh="关于我">About Me</a>
+        <a href="#news" data-zh="动态">News</a>
+        <a href="#education" data-zh="教育背景">Education</a>
+        <a href="#experience" data-zh="研究经历">Experience</a>
+        <a href="#publications" data-zh="代表论文">Publications</a>
+        <a href="#open-source" data-zh="开源贡献">Open Source</a>
       </div>
+      <button class="language" type="button" lang="zh-CN" aria-label="切换到中文" hidden>
+        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.25" ry="9.5"/><path d="M2.5 12h19"/></svg>
+        <span>中文</span>
+      </button>
     </nav>
   </header>
 
   <div class="layout wrap">
-    <aside class="profile" aria-label="Profile">
-      <img class="avatar" src="assets/profile-avatar.jpeg" alt="Chenxu Zhang’s avatar" width="180" height="180">
+    <aside class="profile" aria-label="Profile" data-zh-label="个人信息">
+      <img class="avatar" src="assets/profile-avatar.jpeg" alt="Chenxu Zhang’s avatar" data-zh-alt="张宸旭的头像" width="180" height="180">
       <div class="identity">
-        <h1>Chenxu Zhang <span lang="zh-CN">张宸旭</span></h1>
-        <p class="profile-focus">Agentic RL Intern</p>
+        <h1><span lang="en">Chenxu Zhang</span> <span lang="zh-CN">张宸旭</span></h1>
+        <p class="profile-focus" data-zh="智能体强化学习实习生">Agentic RL Intern</p>
       </div>
       <div class="profile-info">
         <ul class="affiliations">
-          <li><a href="https://longcat.ai/"><img class="cat" src="assets/logos/longcat.svg" alt="">Meituan LongCat</a></li>
-          <li><a href="https://www.imperial.ac.uk/"><img src="assets/logos/imperial.svg" alt="">Imperial College London</a></li>
+          <li><a href="https://longcat.ai/" data-zh="{0}美团 LongCat"><img class="cat" src="assets/logos/longcat.svg" alt="">Meituan LongCat</a></li>
+          <li><a href="https://www.imperial.ac.uk/" data-zh="{0}帝国理工学院"><img src="assets/logos/imperial.svg" alt="">Imperial College London</a></li>
         </ul>
         <ul class="contacts">
-          <li><a href="mailto:cz3625@ic.ac.uk" aria-label="Email Chenxu at cz3625@ic.ac.uk"><img src="assets/logos/email.svg" alt="">cz3625@ic.ac.uk</a></li>
+          <li><a href="mailto:cz3625@ic.ac.uk" aria-label="Email Chenxu at cz3625@ic.ac.uk" data-zh-label="给张宸旭发邮件，cz3625@ic.ac.uk"><img src="assets/logos/email.svg" alt="">cz3625@ic.ac.uk</a></li>
           <li><a href="https://github.com/Tasselszcx"><img src="assets/logos/github.svg" alt="">GitHub</a></li>
           <li><a href="https://scholar.google.com/citations?user=gBtvdO8AAAAJ&amp;hl=en"><img src="assets/logos/googlescholar.svg" alt="">Google Scholar</a></li>
-          <li><a href="https://www.xiaohongshu.com/user/profile/66eaf504000000001d030537"><img class="rednote" src="assets/logos/xiaohongshu-app.png" alt="">Xiaohongshu</a></li>
+          <li><a href="https://www.xiaohongshu.com/user/profile/66eaf504000000001d030537" data-zh="{0}小红书"><img class="rednote" src="assets/logos/xiaohongshu-app.png" alt="">Xiaohongshu</a></li>
         </ul>
       </div>
     </aside>
 
     <main id="main">
       <section id="about" class="about">
-        <div class="section-heading"><h2><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-5L17 3l4 4L9 19zM14 6l4 4M5 15l4 4"/><path class="accent" d="M13 20h8"/></svg>About Me</h2></div>
-        <p>I’m <strong>Chenxu Zhang</strong>, an Agentic RL intern at <a href="#experience">Meituan LongCat</a>. I studied Applied Machine Learning at <a href="#education">Imperial College London</a> after earning my BEng in Intelligent Manufacturing Engineering at <a href="https://www.tongji.edu.cn/">Tongji University</a>.</p>
-        <p>My research focuses on how agents learn from experience. At <a href="https://github.com/OpenDCAI">PKU OpenDCAI</a>, I worked on agent workflows and visual skills with collaborators at ByteDance. I also interned at Momenta and Siemens.</p>
+        <div class="section-heading"><h2 data-zh="{0}关于我"><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-5L17 3l4 4L9 19zM14 6l4 4M5 15l4 4"/><path class="accent" d="M13 20h8"/></svg>About Me</h2></div>
+        <p data-zh="我是{0}，目前在{1} 实习，研究智能体强化学习。我本科毕业于{3}智能制造工程专业，随后在{2}攻读应用机器学习硕士学位。">I’m <strong data-zh="张宸旭">Chenxu Zhang</strong>, an Agentic RL intern at <a href="#experience" data-zh="美团 LongCat">Meituan LongCat</a>. I studied Applied Machine Learning at <a href="#education" data-zh="帝国理工学院">Imperial College London</a> after earning my BEng in Intelligent Manufacturing Engineering at <a href="https://www.tongji.edu.cn/" data-zh="同济大学">Tongji University</a>.</p>
+        <p data-zh="我关注智能体如何从经验中学习。在{0} 实习期间，我与字节跳动的研究人员合作，探索智能体工作流和视觉技能。我也曾在 Momenta 和西门子实习。">My research focuses on how agents learn from experience. At <a href="https://github.com/OpenDCAI" data-zh="北大 OpenDCAI">PKU OpenDCAI</a>, I worked on agent workflows and visual skills with collaborators at ByteDance. I also interned at Momenta and Siemens.</p>
         <div class="interests">
           <div>
-            <h3>Research Interests</h3>
+            <h3 data-zh="研究方向">Research Interests</h3>
             <ul>
-              <li><a href="#zhang2026mcgpo">Agentic RL</a> — Assigning credit across long sequences of actions.</li>
-              <li><a href="#li2026mincpsd">On-policy distillation</a> — Learning from feedback on a model’s own attempts.</li>
-              <li><a href="#he2026teachrsi2">Agent harness</a> — Building tools and reusable skills for reliable agents.</li>
+              <li data-zh="{0} · 任务结束后，如何判断哪些步骤对最终结果起了作用？"><a href="#zhang2026mcgpo" data-zh="智能体强化学习">Agentic RL</a> — Assigning credit across long sequences of actions.</li>
+              <li data-zh="{0} · 如何让模型从自己尝试解题时得到的反馈中学习？"><a href="#li2026mincpsd" data-zh="同策略蒸馏">On-policy distillation</a> — Learning from feedback on a model’s own attempts.</li>
+              <li data-zh="{0} · 如何设计工具和可复用的技能，让智能体更可靠地完成任务？"><a href="#he2026teachrsi2">Agent harness</a> — Building tools and reusable skills for reliable agents.</li>
             </ul>
           </div>
           <img class="landscape" src="assets/landscape.svg" alt="" width="470" height="224">
         </div>
-        <p class="invitation">I’m happy to <a href="mailto:cz3625@ic.ac.uk">discuss research and collaborations</a>.</p>
+        <p class="invitation" data-zh="欢迎{0}，交流研究想法或探讨合作。">I’m happy to <a href="mailto:cz3625@ic.ac.uk" data-zh="给我写信">discuss research and collaborations</a>.</p>
       </section>
 
       <section id="news">
-        <div class="section-heading"><h2><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h11v14H5a3 3 0 0 1-3-3V9h2m11 11h4a2 2 0 0 0 2-2V4h-6v12a2 2 0 0 0 2 2M7 13h5m-5 3h5"/><path class="accent" d="M7 9h5"/></svg>News</h2>
+        <div class="section-heading"><h2 data-zh="{0}近期动态"><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h11v14H5a3 3 0 0 1-3-3V9h2m11 11h4a2 2 0 0 0 2-2V4h-6v12a2 2 0 0 0 2 2M7 13h5m-5 3h5"/><path class="accent" d="M7 9h5"/></svg>News</h2>
           <button class="news-toggle" type="button" aria-expanded="false" aria-controls="news-list" hidden>
             <span>View all updates</span>
             <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
@@ -84,123 +88,123 @@
         <ol class="news" id="news-list">
           <li>
             <time datetime="2026-12-11">Dec 11, 2026</time>
-            <div>We introduced <a href="https://arxiv.org/abs/2612.17933">MinCPSD</a>, which helps reasoning models learn from short hints about their mistakes. <a class="resource" href="https://github.com/jimmylihui/MinCPSD">Code</a></div>
+            <div data-zh="我们提出了 {0}，用简短的纠错提示帮助推理模型从自己的错误中学习。{1}">We introduced <a href="https://arxiv.org/abs/2612.17933">MinCPSD</a>, which helps reasoning models learn from short hints about their mistakes. <a class="resource" href="https://github.com/jimmylihui/MinCPSD" data-zh="代码">Code</a></div>
           </li>
           <li>
             <time datetime="2026-12-08">Dec 8, 2026</time>
-            <div>Our new benchmark <a href="https://arxiv.org/abs/2612.13254">Spec2Repo</a> tests coding agents on 150 tasks across five programming languages. <a class="resource" href="https://openenvision.org/Spec2Repo/">Project</a></div>
+            <div data-zh="我们发布了编程智能体评测基准 {0}，涵盖 5 种编程语言、150 个任务。{1}">Our new benchmark <a href="https://arxiv.org/abs/2612.13254">Spec2Repo</a> tests coding agents on 150 tasks across five programming languages. <a class="resource" href="https://openenvision.org/Spec2Repo/" data-zh="项目主页">Project</a></div>
           </li>
           <li>
             <time datetime="2026-12-03">Dec 3, 2026</time>
-            <div>In <a href="https://arxiv.org/abs/2612.05569">See, Plan, Act</a>, we study how to reward a good plan even when a GUI agent clicks the wrong button.</div>
+            <div data-zh="在 {0} 中，我们研究了如何在 GUI 智能体点错按钮时，仍给合理的规划步骤分配奖励。">In <a href="https://arxiv.org/abs/2612.05569">See, Plan, Act</a>, we study how to reward a good plan even when a GUI agent clicks the wrong button.</div>
           </li>
           <li>
             <time datetime="2026-11-28">Nov 28, 2026</time>
-            <div>Our <a href="https://arxiv.org/abs/2611.38690">TeachRSI²</a> preprint pairs instruction refinement with training on progressively harder visual tasks.</div>
+            <div data-zh="我们发布了 {0} 预印本，结合指令优化与难度逐步提升的视觉任务训练，帮助智能体改进表现。">Our <a href="https://arxiv.org/abs/2611.38690">TeachRSI²</a> preprint pairs instruction refinement with training on progressively harder visual tasks.</div>
           </li>
           <li>
             <time datetime="2026-11-03">Nov 3, 2026</time>
-            <div>The revised <a href="https://arxiv.org/abs/2608.10775v2">SkillLens</a> paper reports results on 119 tasks across 10 websites held out from training.</div>
+            <div data-zh="我们更新了 {0}，在训练时未见过的 10 个网站上评测了 119 项任务。">The revised <a href="https://arxiv.org/abs/2608.10775v2">SkillLens</a> paper reports results on 119 tasks across 10 websites held out from training.</div>
           </li>
           <li>
             <time datetime="2026-10-27">Oct 27, 2026</time>
-            <div>We updated <a href="https://arxiv.org/abs/2605.30058v2">HEART-Bench</a> with results for 16 models across four memory settings. <a class="resource" href="https://huggingface.co/datasets/HEART-BENCH/HEART-BENCH">Dataset</a></div>
+            <div data-zh="我们更新了 {0}，展示了 16 个模型在 4 种记忆设置下的评测结果。{1}">We updated <a href="https://arxiv.org/abs/2605.30058v2">HEART-Bench</a> with results for 16 models across four memory settings. <a class="resource" href="https://huggingface.co/datasets/HEART-BENCH/HEART-BENCH" data-zh="数据集">Dataset</a></div>
           </li>
           <li>
             <time datetime="2026-10-26">Oct 26, 2026</time>
-            <div>We shared <a href="https://arxiv.org/abs/2610.35215">SkillLifeBench</a>, with 388 paired scenarios and results for 14 models. <a class="resource" href="https://github.com/Tasselszcx/SkillLifeBench">Code &amp; data</a></div>
+            <div data-zh="我们发布了 {0}，包含 388 对评测场景和 14 个模型的评测结果。{1}">We shared <a href="https://arxiv.org/abs/2610.35215">SkillLifeBench</a>, with 388 paired scenarios and results for 14 models. <a class="resource" href="https://github.com/Tasselszcx/SkillLifeBench" data-zh="代码与数据">Code &amp; data</a></div>
           </li>
           <li>
             <time datetime="2026-10-09">Oct 9, 2026</time>
-            <div>We introduced <a href="https://arxiv.org/abs/2610.13755">MCGPO</a> to compare agents’ actions at similar stages of a task using existing rollouts.</div>
+            <div data-zh="我们提出了 {0}，利用已有的执行轨迹，比较智能体在相似任务阶段、相近状态下采取的动作。">We introduced <a href="https://arxiv.org/abs/2610.13755">MCGPO</a> to compare agents’ actions at similar stages of a task using existing rollouts.</div>
           </li>
           <li>
             <time datetime="2026-06">Jun 2026</time>
-            <div>I joined <a href="https://longcat.ai/">Meituan LongCat</a> as an Agentic RL intern to study how agents learn over many steps.</div>
+            <div data-zh="我加入{0}，担任智能体强化学习实习生，研究智能体如何从多步交互中学习。">I joined <a href="https://longcat.ai/" data-zh="美团 LongCat">Meituan LongCat</a> as an Agentic RL intern to study how agents learn over many steps.</div>
           </li>
           <li>
             <time datetime="2026-03">Mar 2026</time>
-            <div>OpenDCAI merged my <a href="https://github.com/OpenDCAI/TrajWeave/pull/10">TrajWeave</a> demo of agents gathering sources and writing a research report together.</div>
+            <div data-zh="OpenDCAI 合并了我为 {0} 编写的示例，展示多个智能体如何分工搜集资料、共同撰写研究报告。">OpenDCAI merged my <a href="https://github.com/OpenDCAI/TrajWeave/pull/10">TrajWeave</a> demo of agents gathering sources and writing a research report together.</div>
           </li>
           <li>
             <time datetime="2025-12">Dec 2025</time>
-            <div>I joined <a href="https://github.com/OpenDCAI">PKU OpenDCAI</a> to work on agent workflows and reusable skills in collaboration with ByteDance.</div>
+            <div data-zh="我加入{0}，与字节跳动的研究人员合作，研究智能体工作流与可复用技能。">I joined <a href="https://github.com/OpenDCAI" data-zh="北大 OpenDCAI">PKU OpenDCAI</a> to work on agent workflows and reusable skills in collaboration with ByteDance.</div>
           </li>
           <li>
             <time datetime="2025-11-06">Nov 6, 2025</time>
-            <div>Datawhale merged my <a href="https://github.com/datawhalechina/hello-agents/pull/119">Hello-Agents tutorial</a> on building a personal assistant with Dify, Chatflow and MCP.</div>
+            <div data-zh="Datawhale 合并了我编写的 {0}，介绍如何使用 Dify、Chatflow 和 MCP 搭建个人助手。">Datawhale merged my <a href="https://github.com/datawhalechina/hello-agents/pull/119" data-zh="Hello-Agents 教程">Hello-Agents tutorial</a> on building a personal assistant with Dify, Chatflow and MCP.</div>
           </li>
         </ol>
       </section>
 
       <section id="education">
-        <div class="section-heading"><h2><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 4 12 0v-6"/><path class="accent" d="M22 9v7m-1 2 1-2 1 2"/></svg>Education</h2></div>
+        <div class="section-heading"><h2 data-zh="{0}教育背景"><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 4 12 0v-6"/><path class="accent" d="M22 9v7m-1 2 1-2 1 2"/></svg>Education</h2></div>
         <div class="entries">
           <article class="entry compact">
             <div class="org-logo imperial"><img src="assets/logos/imperial.svg" alt=""></div>
-            <div><div class="entry-top"><h3><a href="https://www.imperial.ac.uk/">Imperial College London</a></h3><span class="date">Sep 2025 – Nov 2026</span></div><p class="role">MSc in Applied Machine Learning</p></div>
+            <div><div class="entry-top"><h3><a href="https://www.imperial.ac.uk/" data-zh="帝国理工学院">Imperial College London</a></h3><span class="date" data-zh="2025 年 9 月 – 2026 年 11 月">Sep 2025 – Nov 2026</span></div><p class="role" data-zh="应用机器学习硕士">MSc in Applied Machine Learning</p></div>
           </article>
           <article class="entry compact">
             <div class="org-logo tongji"><img src="assets/logos/tongji-badge.png" alt=""></div>
-            <div><div class="entry-top"><h3><a href="https://www.tongji.edu.cn/">Tongji University</a></h3><span class="date">Sep 2021 – Jul 2025</span></div><p class="role">BEng in Intelligent Manufacturing Engineering</p></div>
+            <div><div class="entry-top"><h3><a href="https://www.tongji.edu.cn/" data-zh="同济大学">Tongji University</a></h3><span class="date" data-zh="2021 年 9 月 – 2025 年 7 月">Sep 2021 – Jul 2025</span></div><p class="role" data-zh="智能制造工程学士">BEng in Intelligent Manufacturing Engineering</p></div>
           </article>
         </div>
       </section>
 
       <section id="experience">
-        <div class="section-heading"><h2><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8.5 7V5a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v2M3 12q9 4 18 0"/><path class="accent" d="M12 13v3"/></svg>Research Experience</h2></div>
+        <div class="section-heading"><h2 data-zh="{0}研究经历"><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8.5 7V5a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v2M3 12q9 4 18 0"/><path class="accent" d="M12 13v3"/></svg>Research Experience</h2></div>
         <div class="entries">
           <article class="entry">
             <div class="org-logo longcat"><img src="assets/logos/longcat.svg" alt=""></div>
             <div>
-              <div class="entry-top"><h3><a href="https://longcat.ai/">Meituan LongCat</a></h3><span class="date">Jun 2026 – Present</span></div>
-              <p class="role">Agentic Reinforcement Learning Intern</p>
-              <p>I study credit assignment for multi-turn agents in <a href="https://arxiv.org/abs/2610.13755">MCGPO</a>, build agents that optimize NPU kernels, and evaluate algorithmic improvements in CreativeBench2.0.</p>
+              <div class="entry-top"><h3><a href="https://longcat.ai/" data-zh="美团 LongCat">Meituan LongCat</a></h3><span class="date" data-zh="2026 年 6 月至今">Jun 2026 – Present</span></div>
+              <p class="role" data-zh="智能体强化学习实习生">Agentic Reinforcement Learning Intern</p>
+              <p data-zh="我通过 {0} 研究多轮交互中的信用分配，也开发自动优化 NPU 算子的智能体，并在 CreativeBench2.0 上评估算法改进的效果。">I study credit assignment for multi-turn agents in <a href="https://arxiv.org/abs/2610.13755">MCGPO</a>, build agents that optimize NPU kernels, and evaluate algorithmic improvements in CreativeBench2.0.</p>
             </div>
           </article>
           <article class="entry">
             <div class="org-logo opendcai"><img src="assets/logos/opendcai.png" alt=""></div>
             <div>
-              <div class="entry-top"><h3><a href="https://github.com/OpenDCAI">PKU OpenDCAI</a></h3><span class="date">Dec 2025 – May 2026</span></div>
-              <p class="role">Agent Harness Intern <span>·</span> In collaboration with ByteDance</p>
-              <p>I contributed <a href="https://github.com/OpenDCAI/TrajWeave/pull/8">workflow orchestration</a> and <a href="https://github.com/OpenDCAI/TrajWeave/pull/9">reusable skills</a> to TrajWeave and worked on visual skill cards for GUI agents in <a href="https://arxiv.org/abs/2608.10775">SkillLens</a>.</p>
+              <div class="entry-top"><h3><a href="https://github.com/OpenDCAI" data-zh="北大 OpenDCAI">PKU OpenDCAI</a></h3><span class="date" data-zh="2025 年 12 月 – 2026 年 5 月">Dec 2025 – May 2026</span></div>
+              <p class="role" data-zh="智能体框架研发实习生 {0} 与字节跳动合作">Agent Harness Intern <span>·</span> In collaboration with ByteDance</p>
+              <p data-zh="我为 TrajWeave 开发了{0}和{1}，并在 {2} 中研究面向 GUI 智能体的视觉技能卡。">I contributed <a href="https://github.com/OpenDCAI/TrajWeave/pull/8" data-zh="工作流编排功能">workflow orchestration</a> and <a href="https://github.com/OpenDCAI/TrajWeave/pull/9" data-zh="可复用技能">reusable skills</a> to TrajWeave and worked on visual skill cards for GUI agents in <a href="https://arxiv.org/abs/2608.10775">SkillLens</a>.</p>
             </div>
           </article>
           <div class="earlier">
             <article class="entry compact">
               <div class="org-logo momenta"><img src="assets/logos/momenta-mark.png" alt=""></div>
-              <div><h3><a href="https://www.momenta.cn/">Momenta</a></h3><p class="role">Agent Intern</p></div>
+              <div><h3><a href="https://www.momenta.cn/">Momenta</a></h3><p class="role" data-zh="智能体研发实习生">Agent Intern</p></div>
             </article>
             <article class="entry compact">
               <div class="org-logo siemens"><img src="assets/logos/siemens.svg" alt=""></div>
-              <div><h3><a href="https://www.siemens.com/">Siemens</a></h3><p class="role">LLM Algorithm Intern</p></div>
+              <div><h3><a href="https://www.siemens.com/" data-zh="西门子">Siemens</a></h3><p class="role" data-zh="大模型算法实习生">LLM Algorithm Intern</p></div>
             </article>
           </div>
         </div>
       </section>
 
       <section id="publications">
-        <div class="section-heading"><h2><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/><path class="accent" d="M5 9q2-.5 4 .5M5 12q2-.5 4 .5"/><path d="M15 9.5q2-1 4-.5m-4 3.5q2-1 4-.5"/></svg>Selected Publications</h2><a href="https://scholar.google.com/citations?user=gBtvdO8AAAAJ&amp;hl=en" aria-label="Full publication list on Google Scholar">Full list<span> on Google Scholar</span></a></div>
+        <div class="section-heading"><h2 data-zh="{0}代表论文"><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/><path class="accent" d="M5 9q2-.5 4 .5M5 12q2-.5 4 .5"/><path d="M15 9.5q2-1 4-.5m-4 3.5q2-1 4-.5"/></svg>Selected Publications</h2><a href="https://scholar.google.com/citations?user=gBtvdO8AAAAJ&amp;hl=en" aria-label="Full publication list on Google Scholar" data-zh-label="在 Google Scholar 查看全部论文" data-zh="{0}全部论文">Full list<span data-zh="Google Scholar · "> on Google Scholar</span></a></div>
         <div class="paper-tools">
-          <p class="section-note"><b>*</b> Equal contribution</p>
-          <div class="view-switch" role="group" aria-label="Publication view">
-            <button type="button" aria-pressed="true" aria-controls="papers" data-view="figures"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.75" y="3.25" width="16.5" height="13.5" rx="2"/><path d="m2 14 5-5 3 3 2-2 6 5"/><circle cx="13" cy="7.25" r="1.1"/></svg>Figures</button>
-            <button type="button" aria-pressed="false" aria-controls="papers" data-view="list"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 5h12M6 10h12M6 15h12M2 5h.5M2 10h.5M2 15h.5"/></svg>List</button>
+          <p class="section-note" data-zh="{0} 共同第一作者"><b>*</b> Equal contribution</p>
+          <div class="view-switch" role="group" aria-label="Publication view" data-zh-label="论文展示方式">
+            <button type="button" aria-pressed="true" aria-controls="papers" data-view="figures" data-zh="{0}图文"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.75" y="3.25" width="16.5" height="13.5" rx="2"/><path d="m2 14 5-5 3 3 2-2 6 5"/><circle cx="13" cy="7.25" r="1.1"/></svg>Figures</button>
+            <button type="button" aria-pressed="false" aria-controls="papers" data-view="list" data-zh="{0}列表"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 5h12M6 10h12M6 15h12M2 5h.5M2 10h.5M2 15h.5"/></svg>List</button>
           </div>
         </div>
         <div id="papers"></div>
       </section>
 
       <section id="open-source">
-        <div class="section-heading"><h2><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5"/><path class="accent" d="m14 4-4 16"/></svg>Open Source</h2><a href="https://github.com/Tasselszcx">GitHub profile</a></div>
+        <div class="section-heading"><h2 data-zh="{0}开源贡献"><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5"/><path class="accent" d="m14 4-4 16"/></svg>Open Source</h2><a href="https://github.com/Tasselszcx" data-zh="GitHub 主页">GitHub profile</a></div>
         <div class="entries">
           <article class="entry project">
             <div class="org-logo datawhale"><img src="assets/logos/datawhale.png" alt=""></div>
-            <div><div class="entry-top"><h3><a href="https://github.com/datawhalechina/hello-agents">Hello-Agents</a></h3><span class="date">Sep – Nov 2025</span></div><p class="role">Core Contributor <span>·</span> Datawhale</p><p>I co-led the design of the <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter11/%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%20Agentic-RL.md#114-grpo-%E8%AE%AD%E7%BB%83"><strong>GRPO training module</strong></a> in Chapter 11 (Agentic RL). In our example, the model generates four answers to each math problem and updates its policy based on their relative rewards. I also wrote the <a href="https://github.com/datawhalechina/hello-agents/pull/119">Dify and MCP tutorial</a> and contributed training examples for supervised fine-tuning and reward modeling.</p></div>
+            <div><div class="entry-top"><h3><a href="https://github.com/datawhalechina/hello-agents">Hello-Agents</a></h3><span class="date" data-zh="2025 年 9 月 – 11 月">Sep – Nov 2025</span></div><p class="role" data-zh="核心贡献者 {0} Datawhale">Core Contributor <span>·</span> Datawhale</p><p data-zh="我和其他作者共同牵头设计了第十一章（Agentic RL）的 {0}。在实战示例中，模型为同一道数学题生成 4 个答案，再根据组内相对奖励更新策略。我还编写了{1}，并贡献了监督微调和奖励建模的训练示例。">I co-led the design of the <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter11/%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%20Agentic-RL.md#114-grpo-%E8%AE%AD%E7%BB%83"><strong data-zh="GRPO 训练模块">GRPO training module</strong></a> in Chapter 11 (Agentic RL). In our example, the model generates four answers to each math problem and updates its policy based on their relative rewards. I also wrote the <a href="https://github.com/datawhalechina/hello-agents/pull/119" data-zh="用 Dify 和 MCP 搭建个人助手的教程">Dify and MCP tutorial</a> and contributed training examples for supervised fine-tuning and reward modeling.</p></div>
           </article>
         </div>
       </section>
-      <footer><span>© 2026 Chenxu Zhang <span class="updated">· Updated December 2026</span></span><a href="#top">Back to top</a></footer>
+      <footer><span data-zh="© 2026 张宸旭 {0}">© 2026 Chenxu Zhang <span class="updated" data-zh="· 更新于 2026 年 12 月">· Updated December 2026</span></span><a href="#top" data-zh="返回顶部">Back to top</a></footer>
     </main>
   </div>
 </body>

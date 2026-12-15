@@ -4,10 +4,16 @@
 
 A static academic homepage with recent news, selected papers, research experience, education and open-source work. GitHub Pages serves the repository root on the main branch.
 
+## Languages
+
+The header switches between English and Simplified Chinese. English is the default. A visitor’s explicit choice is saved in their browser. Share [the Chinese version](https://tasselszcx.github.io/?lang=zh) or [the English version](https://tasselszcx.github.io/?lang=en) to override the saved choice. Section anchors work in either language.
+
 ## Editing
 
 - Edit the profile, news, roles, education and projects in `index.html`. Add news at the top of `#news-list` in reverse chronological order. The six newest items appear by default, and the archive count is automatic.
 - Add selected publications to the start of the `papers` array in `site.js`. Use author order from the published manuscript and mark equal contributors with a trailing asterisk. The figure viewer, compact list and BibTeX are generated from these records. Research interests in the introduction link to article IDs derived from each paper’s key.
+- Pair English text in `index.html` with `data-zh`. In translated sentences, `{0}`, `{1}` and subsequent numbers refer to the element’s direct children in English order, including links and icons. Include each once. Use `data-zh-label` and `data-zh-alt` for accessible text. News dates come from the `datetime` attribute.
+- For each paper in `site.js`, include `descriptionZh` and `altZh`. Titles, author names and BibTeX stay in the original language.
 - Update the corresponding version strings in the HTML when changing CSS or JavaScript.
 - Preview locally with `python3 -m http.server 8765`. No build step is required.
 
