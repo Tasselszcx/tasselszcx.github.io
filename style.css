@@ -95,7 +95,8 @@ main p a:hover, .news a:hover { text-decoration-color:currentColor }
 .news li:last-child::before, .news .latest-end::before { bottom:calc(100% - 1rem) }
 .news li::after { content:""; position:absolute; width:.44rem; height:.44rem; border-radius:50%; background:#8ca6c6; top:.79rem; left:.05rem; box-shadow:0 0 0 3px #fff }
 .news li:first-child::after { background:var(--accent) }
-.news a:first-child { font-weight:bold }
+.news a:first-child, .news .acceptance a { font-weight:bold }
+.news .acceptance a { white-space:nowrap }
 .news .resource { display:inline-block; margin-left:.14rem; font-size:.9rem; white-space:nowrap; text-decoration:none }
 .news .resource::before { content:"[" }
 .news .resource::after { content:"]" }
@@ -129,6 +130,8 @@ h3 a:hover { color:var(--blue) }
 .authors strong { white-space:nowrap }
 .paper-date { margin:0; color:#506580; font-size:.92rem; line-height:1.4 }
 .paper-date span { padding-inline:.1rem }
+.venue { display:inline-block; padding:.12rem .42rem; margin-right:.2rem; background:var(--blue); color:white; border-radius:.18rem; font:600 .82rem/1.35 var(--ui); letter-spacing:.02em }
+.venue + span { color:var(--blue); font-size:.9rem }
 .paper-links { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin:.6rem 0; font:.875rem/1.45 var(--ui) }
 .paper-links a, .citation-toggle { display:inline-flex; align-items:center; gap:.33rem; min-height:1.82rem; padding:.14rem .48rem; border-radius:.27rem; color:var(--blue); border:1px solid #d6e0ec; background:#fff; text-decoration:none }
 .paper-links a:hover, .citation-toggle:hover, .citation-toggle[aria-expanded=true] { background:#f4f8ff; border-color:#95b0d6 }

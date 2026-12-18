@@ -19,7 +19,41 @@ newsToggle.addEventListener('click', () => {
 });
 
 // Publication metadata is kept in author order. Asterisks indicate equal contribution.
+const iclr2027 = {
+  short:'ICLR 2027', name:'International Conference on Learning Representations', year:2027
+};
 const papers = [
+  {
+    id:'2610.13755', forum:'zAy99Hyyja', venue:iclr2027, citeKey:'zhang2027mcgpo',
+    title:'Matched-Context Group Policy Optimization for LLM Agent Training',
+    authors:['Chenxu Zhang','Yaorui Shi','Wenlong Zhang','Jianchao Tan','Zihan Wang','Yiming Cheng'],
+    altZh:'MCGPO 的上下文匹配、验证与策略优化流程。',
+    descriptionZh:'MCGPO 比较智能体在相近任务阶段、相似状态下采取的动作，并借助其他执行轨迹的结果，学习应优先选择哪种动作。',
+    image:'mcgpo.png', dimensions:[2047,974],
+    alt:'MCGPO framework for context matching, verification, and policy optimization',
+    description:'MCGPO compares actions taken in similar states at similar stages of a task. It uses outcomes from other rollouts to learn which action to prefer.',
+    key:'zhang2026mcgpo'
+  },
+  {
+    key:'wang2027creativebench', forum:'l9Zt4H8wXT', venue:iclr2027,
+    title:'CreativeBench2.0: Benchmarking Creative Method Discovery and Foresight Toward Recursive Self-Improvement',
+    authors:['Zihan Wang*','Chenxu Zhang*','Linji Hao','Zhengzhou Cai','Jinyang Wu','Zhiyuan Yao','Zhengxi Lu','Chengcheng Han','Yueqing Sun','Huichi Zhou','Junlin Liu','Xierui SONG','Yujiu Yang'],
+    image:'creativebench2.png', dimensions:[2070,1464],
+    alt:'CreativeBench2.0 builds tasks from research repositories and evaluates method discovery and foresight.',
+    altZh:'CreativeBench2.0 从科研代码仓库构建任务，分别评估方法发现与效果预测能力。',
+    description:'Can research agents improve a single algorithmic component while keeping the rest of the experiment fixed? Across 50 tasks, we test both hands-on discovery and the ability to predict which methods will fail under distribution shift.',
+    descriptionZh:'固定实验流程，只允许修改一个算法组件，科研智能体能否改进现有方法？我们用 50 个任务评估两种能力，一是通过实验改进方法，二是在不运行代码的情况下预判哪些方法会在数据分布变化时失效。'
+  },
+  {
+    key:'guo2027egas', forum:'yyYMYQ71BC', venue:iclr2027,
+    title:'Generate Multiple Actions, Execute One: Experience-Guided Action Selection for LLM Agent Reinforcement Learning',
+    authors:['Jiaxin Guo','Haosen Dong','Chenxu Zhang','Muyang Yan','Run Liu','Xielyu Ni','Xin Peng','Xiaoming Wu','Zhen Dong'],
+    image:'egas.png', dimensions:[1950,806],
+    alt:'EGAS compares several actions and executes one. The plot shows validation success against training trajectories on ALFWorld.',
+    altZh:'EGAS 与线性、树状采样的对比，以及 ALFWorld 验证成功率随训练轨迹数的变化。',
+    description:'EGAS uses past outcomes to compare candidate actions and executes just one. The agent also learns from the alternatives without running a separate trajectory for each one.',
+    descriptionZh:'EGAS 根据以往的执行结果比较多个候选动作，只执行其中一个。智能体还能从未执行的候选动作中学习，无需为每个动作单独跑完一条轨迹。'
+  },
   {
     id:'2612.17933', month:'Dec 2026', key:'li2026mincpsd',
     title:'MinCPSD: Distillation of a Black-Box Model into a Thinking Model with Minimal Contrastive On-Policy Self-Distillation',
@@ -54,17 +88,6 @@ const papers = [
     key:'zhang2026skilllifebench'
   },
   {
-    id:'2610.13755',
-    title:'Matched-Context Group Policy Optimization for LLM Agent Training',
-    authors:['Chenxu Zhang','Yaorui Shi','Wenlong Zhang','Jianchao Tan','Zihan Wang','Yiming Cheng'], month:'Oct 2026',
-    altZh:'MCGPO 的上下文匹配、验证与策略优化流程。',
-    descriptionZh:'MCGPO 比较智能体在相近任务阶段、相似状态下采取的动作，并借助其他执行轨迹的结果，学习应优先选择哪种动作。',
-    image:'mcgpo.png', dimensions:[2047,974],
-    alt:'MCGPO framework for context matching, verification, and policy optimization',
-    description:'MCGPO compares actions taken in similar states at similar stages of a task. It uses outcomes from other rollouts to learn which action to prefer.',
-    key:'zhang2026mcgpo'
-  },
-  {
     id:'2608.10775',
     title:'SkillLens: Visual Skill Cards for Retrieval-Augmented GUI Action Prediction and On-Policy Distillation',
     authors:['Zhou Liu*','Chenxu Zhang*','Ligang Huang','Zeli Su','Zewei Pan','Changhang Tian','Zhaoyang Han','Xing Chen','Yuanfeng Song','Wentao Zhang'], month:'Aug 2026',
@@ -93,15 +116,20 @@ const escapeHTML = value => value.replace(/[&<>"']/g, ch => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
 })[ch]);
 
+function paperURL(paper) {
+  return paper.forum ? 'https://openreview.net/forum?id=' + paper.forum : 'https://arxiv.org/abs/' + paper.id;
+}
+
 function citation(paper) {
   const title = paper.title.replace('TeachRSI²', 'TeachRSI{$^2$}');
+  const venue = paper.venue;
   return [
-    '@article{' + paper.key + ',',
+    '@' + (venue ? 'inproceedings' : 'article') + '{' + (paper.citeKey || paper.key) + ',',
     '  title={{' + title + '}},',
     '  author={' + paper.authors.map(a => a.replace('*', '')).join(' and ') + '},',
-    '  journal={arXiv preprint arXiv:' + paper.id + '},',
-    '  year={2026},',
-    '  url={https://arxiv.org/abs/' + paper.id + '}',
+    venue ? '  booktitle={' + venue.name + '},' : '  journal={arXiv preprint arXiv:' + paper.id + '},',
+    '  year={' + (venue ? venue.year : '20' + paper.id.slice(0, 2)) + '},',
+    '  url={' + paperURL(paper) + '}',
     '}'
   ].join('\n');
 }
@@ -124,10 +152,14 @@ const icon = {
 
 paperList.innerHTML = papers.map(p => {
   const title = escapeHTML(p.title);
-  const paperUrl = 'https://arxiv.org/abs/' + p.id;
+  const paperUrl = paperURL(p);
+  const pdfUrl = p.forum ? 'https://openreview.net/pdf?id=' + p.forum : 'https://arxiv.org/pdf/' + p.id;
+  const venueLine = p.venue
+    ? `<strong class="venue">${escapeHTML(p.venue.short)}</strong> <span data-zh="已录用">Accepted</span>`
+    : `<em data-zh="arXiv 预印本">arXiv preprint</em> <span aria-hidden="true">·</span> <time datetime="20${p.id.slice(0, 2)}-${p.id.slice(2, 4)}">${p.month}</time>`;
   return `<article class="paper" id="${p.key}">
     <div class="paper-image">
-      <button class="overview-button" type="button" data-overview="${p.id}" aria-label="Enlarge overview: ${title}" data-zh-label="放大论文概览图：${title}">
+      <button class="overview-button" type="button" data-overview="${p.key}" aria-label="Enlarge overview: ${title}" data-zh-label="放大论文概览图：${title}">
         <img src="assets/${p.image}" alt="${escapeHTML(p.alt)}" data-zh-alt="${escapeHTML(p.altZh)}" loading="lazy" width="${p.dimensions[0]}" height="${p.dimensions[1]}">
         <span class="zoom" aria-hidden="true">${icon.expand}</span>
       </button>
@@ -135,10 +167,11 @@ paperList.innerHTML = papers.map(p => {
     <div class="paper-content">
       <h3 class="paper-title" lang="en"><a href="${paperUrl}">${title}</a></h3>
       <p class="authors" lang="en">${p.authors.map(authorName).join(', ')}</p>
-      <p class="paper-date"><em data-zh="arXiv 预印本">arXiv preprint</em> <span aria-hidden="true">·</span> <time datetime="20${p.id.slice(0, 2)}-${p.id.slice(2, 4)}">${p.month}</time></p>
+      <p class="paper-date">${venueLine}</p>
       <div class="paper-links">
-        <a href="${paperUrl}" data-zh="{0}论文">${icon.paper}Paper</a>
-        <a href="https://arxiv.org/pdf/${p.id}">${icon.pdf}PDF</a>
+        ${p.forum ? `<a href="${paperUrl}">${icon.paper}OpenReview</a>` : `<a href="${paperUrl}" data-zh="{0}论文">${icon.paper}Paper</a>`}
+        <a href="${pdfUrl}">${icon.pdf}PDF</a>
+        ${p.forum && p.id ? `<a href="https://arxiv.org/abs/${p.id}">arXiv</a>` : ''}
         ${p.code ? `<a href="${p.code}" data-zh="{0}代码">${icon.code}Code</a>` : ''}
         <button class="citation-toggle" type="button" aria-expanded="false" aria-controls="cite-${p.key}">${icon.cite}BibTeX</button>
       </div>
@@ -198,7 +231,7 @@ dialog.innerHTML = '<div class="dialog-header"><h2 id="overview-title" lang="en"
 document.body.append(dialog);
 paperList.querySelectorAll('.overview-button').forEach(button => {
   button.addEventListener('click', () => {
-    const paper = papers.find(p => p.id === button.dataset.overview);
+    const paper = papers.find(p => p.key === button.dataset.overview);
     dialog.querySelector('h2').textContent = paper.title;
     dialog.querySelector('img').src = 'assets/' + paper.image;
     dialog.querySelector('img').alt = button.querySelector('img').alt;
