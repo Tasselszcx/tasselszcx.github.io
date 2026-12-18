@@ -47,12 +47,25 @@ const papers = [
   {
     key:'guo2027egas', forum:'yyYMYQ71BC', venue:iclr2027,
     title:'Generate Multiple Actions, Execute One: Experience-Guided Action Selection for LLM Agent Reinforcement Learning',
-    authors:['Jiaxin Guo','Haosen Dong','Chenxu Zhang','Muyang Yan','Run Liu','Xielyu Ni','Xin Peng','Xiaoming Wu','Zhen Dong'],
+    authors:['Jiaxin Guo*','Haosen Dong*','Chenxu Zhang*','Muyang Yan','Run Liu','Xielyu Ni','Xin Peng','Xiaoming Wu','Zhen Dong'],
     image:'egas.png', dimensions:[1950,806],
     alt:'EGAS compares several actions and executes one. The plot shows validation success against training trajectories on ALFWorld.',
     altZh:'EGAS 与线性、树状采样的对比，以及 ALFWorld 验证成功率随训练轨迹数的变化。',
     description:'EGAS uses past outcomes to compare candidate actions and executes just one. The agent also learns from the alternatives without running a separate trajectory for each one.',
     descriptionZh:'EGAS 根据以往的执行结果比较多个候选动作，只执行其中一个。智能体还能从未执行的候选动作中学习，无需为每个动作单独跑完一条轨迹。'
+  },
+  {
+    key:'shi2026codeocr', id:'2602.01785', doi:'10.1145/3832167',
+    venue:{short:'ISSTA 2026', year:2026, journal:'Proceedings of the ACM on Software Engineering',
+      volume:'3', number:'ISSTA', pages:'1740--1764', article:'ISSTA076', month:'oct'},
+    title:'Seeing Is Coding: On the Effectiveness of Vision Language Models in Code Understanding',
+    authors:['Yuling Shi','Chaoxiang Xie','Zhensu Sun','Yeheng Chen','Chenxu Zhang','Longfei Yun','Chengcheng Wan','Hongyu Zhang','David Lo','Xiaodong Gu'],
+    image:'codeocr.png', dimensions:[2028,1264],
+    alt:'CodeOCR study design showing four code understanding tasks, visual compression, rendering choices and code recovery.',
+    altZh:'CodeOCR 在代码摘要、补全、克隆检测和问答四项任务中比较文本与图像输入，并分析压缩对代码还原的影响。',
+    description:'CodeOCR renders source code as images. On code question answering, Gemini 3 Pro reached 79.5% accuracy using one eighth of the input tokens, compared with 74.8% for plain text. Results varied by model and task.',
+    descriptionZh:'CodeOCR 把源代码渲染成图像。在代码问答任务中，Gemini 3 Pro 只用原文本八分之一的输入词元，准确率就从 74.8% 提升到 79.5%。不同模型和任务的表现有所差异。',
+    code:'https://github.com/YerbaPage/CodeOCR'
   },
   {
     id:'2612.17933', month:'Dec 2026', key:'li2026mincpsd',
@@ -117,17 +130,27 @@ const escapeHTML = value => value.replace(/[&<>"']/g, ch => ({
 })[ch]);
 
 function paperURL(paper) {
+  if (paper.doi) return 'https://doi.org/' + paper.doi;
   return paper.forum ? 'https://openreview.net/forum?id=' + paper.forum : 'https://arxiv.org/abs/' + paper.id;
 }
 
 function citation(paper) {
   const title = paper.title.replace('TeachRSI²', 'TeachRSI{$^2$}');
   const venue = paper.venue;
+  const publication = venue?.journal ? [
+    '  journal={' + venue.journal + '},',
+    '  volume={' + venue.volume + '},',
+    '  number={' + venue.number + '},',
+    '  articleno={' + venue.article + '},',
+    '  pages={' + venue.pages + '},',
+    '  month=' + venue.month + ',',
+    '  doi={' + paper.doi + '},'
+  ] : [venue ? '  booktitle={' + venue.name + '},' : '  journal={arXiv preprint arXiv:' + paper.id + '},'];
   return [
-    '@' + (venue ? 'inproceedings' : 'article') + '{' + (paper.citeKey || paper.key) + ',',
+    '@' + (venue && !venue.journal ? 'inproceedings' : 'article') + '{' + (paper.citeKey || paper.key) + ',',
     '  title={{' + title + '}},',
     '  author={' + paper.authors.map(a => a.replace('*', '')).join(' and ') + '},',
-    venue ? '  booktitle={' + venue.name + '},' : '  journal={arXiv preprint arXiv:' + paper.id + '},',
+    ...publication,
     '  year={' + (venue ? venue.year : '20' + paper.id.slice(0, 2)) + '},',
     '  url={' + paperURL(paper) + '}',
     '}'
@@ -154,8 +177,9 @@ paperList.innerHTML = papers.map(p => {
   const title = escapeHTML(p.title);
   const paperUrl = paperURL(p);
   const pdfUrl = p.forum ? 'https://openreview.net/pdf?id=' + p.forum : 'https://arxiv.org/pdf/' + p.id;
+  const status = p.doi ? '<span data-zh="已发表">Published</span>' : '<span data-zh="已录用">Accepted</span>';
   const venueLine = p.venue
-    ? `<strong class="venue">${escapeHTML(p.venue.short)}</strong> <span data-zh="已录用">Accepted</span>`
+    ? `<strong class="venue">${escapeHTML(p.venue.short)}</strong> ${status}`
     : `<em data-zh="arXiv 预印本">arXiv preprint</em> <span aria-hidden="true">·</span> <time datetime="20${p.id.slice(0, 2)}-${p.id.slice(2, 4)}">${p.month}</time>`;
   return `<article class="paper" id="${p.key}">
     <div class="paper-image">
@@ -171,7 +195,7 @@ paperList.innerHTML = papers.map(p => {
       <div class="paper-links">
         ${p.forum ? `<a href="${paperUrl}">${icon.paper}OpenReview</a>` : `<a href="${paperUrl}" data-zh="{0}论文">${icon.paper}Paper</a>`}
         <a href="${pdfUrl}">${icon.pdf}PDF</a>
-        ${p.forum && p.id ? `<a href="https://arxiv.org/abs/${p.id}">arXiv</a>` : ''}
+        ${(p.forum || p.doi) && p.id ? `<a href="https://arxiv.org/abs/${p.id}">arXiv</a>` : ''}
         ${p.code ? `<a href="${p.code}" data-zh="{0}代码">${icon.code}Code</a>` : ''}
         <button class="citation-toggle" type="button" aria-expanded="false" aria-controls="cite-${p.key}">${icon.cite}BibTeX</button>
       </div>

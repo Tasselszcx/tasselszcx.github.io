@@ -13,6 +13,7 @@ The header switches between English and Simplified Chinese. English is the defau
 - Edit the profile, news, roles, education and projects in `index.html`. Add news at the top of `#news-list` in reverse chronological order. The six newest items appear by default, and the archive count is automatic.
 - Add selected publications to the start of the `papers` array in `site.js`. Use author order from the published manuscript and mark equal contributors with a trailing asterisk. The figure viewer, compact list and BibTeX are generated from these records. Research interests in the introduction link to article IDs derived from each paper’s key.
 - For accepted papers, set `venue` and `forum` to the conference record and the OpenReview forum ID. Keep `id` for the optional arXiv identifier. Preserve the original `key` for existing page links and use `citeKey` if the conference citation key differs.
+- For published journal articles such as CodeOCR, provide the DOI and the journal fields in `venue`. The title links to the publisher and the PDF links to the open manuscript.
 - Pair English text in `index.html` with `data-zh`. In translated sentences, `{0}`, `{1}` and subsequent numbers refer to the element’s direct children in English order, including links and icons. Include each once. Use `data-zh-label` and `data-zh-alt` for accessible text. News dates come from the `datetime` attribute.
 - For each paper in `site.js`, include `descriptionZh` and `altZh`. Titles, author names and BibTeX stay in the original language.
 - Update the corresponding version strings in the HTML when changing CSS or JavaScript.
@@ -26,6 +27,7 @@ The overview figures come from the respective authors’ original papers, as lin
 
 - [CreativeBench2.0](https://openreview.net/forum?id=l9Zt4H8wXT), Zihan Wang et al., overview rendered from the authors’ PDF
 - [EGAS](https://openreview.net/forum?id=yyYMYQ71BC), Jiaxin Guo et al., Figure 1, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), cropped to the figure
+- [Seeing Is Coding (CodeOCR)](https://doi.org/10.1145/3832167), Yuling Shi et al., [Figure 3](https://arxiv.org/html/2602.01785v3/Overview.png), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), unmodified
 - [MinCPSD](https://arxiv.org/html/2612.17933v1), Jiahui Li et al., Figure 3
 - [TeachRSI²](https://arxiv.org/html/2611.38690v1), Ke He et al., Figure 2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), unmodified
 - [SkillLifeBench](https://arxiv.org/html/2610.35215v1), Chenxu Zhang et al., Figure 1
