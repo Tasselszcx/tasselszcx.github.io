@@ -184,6 +184,7 @@ paperList.innerHTML = papers.map(p => {
   return `<article class="paper" id="${p.key}">
     <div class="paper-image">
       <button class="overview-button" type="button" data-overview="${p.key}" aria-label="Enlarge overview: ${title}" data-zh-label="放大论文概览图：${title}">
+        ${p.venue ? `<span class="venue-ribbon" lang="en" aria-hidden="true">${escapeHTML(p.venue.short)}</span>` : ''}
         <img src="assets/${p.image}" alt="${escapeHTML(p.alt)}" data-zh-alt="${escapeHTML(p.altZh)}" loading="lazy" width="${p.dimensions[0]}" height="${p.dimensions[1]}">
         <span class="zoom" aria-hidden="true">${icon.expand}</span>
       </button>

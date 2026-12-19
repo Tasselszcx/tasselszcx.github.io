@@ -117,6 +117,19 @@ main p a:hover, .news a:hover { text-decoration-color:currentColor }
 .paper-image, .paper-content { min-width:0 }
 .overview-button { display:block; position:relative; width:100%; cursor:zoom-in; background:#fff; border:1px solid var(--rule); padding:.34rem; border-radius:.32rem; box-shadow:0 2px 6px #1e386809; transition:border-color .2s ease,box-shadow .2s ease }
 .overview-button img { width:100%; height:auto }
+/* Use the image edge for the conference label, leaving the diagram and full-size view clear. */
+.venue-ribbon {
+  position:absolute; top:-.78rem; left:-.4rem; z-index:1;
+  padding:.21rem .86rem .23rem; border-radius:.12rem;
+  background:#144a9d; color:#fff; box-shadow:0 2px 4px #183d7526;
+  font:700 .82rem/1.25 var(--ui); letter-spacing:.025em; white-space:nowrap;
+  pointer-events:none;
+}
+.venue-ribbon::after {
+  content:""; position:absolute; inset:100% auto auto 0;
+  border-top:.34rem solid #0a326f; border-left:.4rem solid transparent;
+}
+.overview-button:has(.venue-ribbon) { padding-top:.97rem }
 .overview-button:hover { border-color:#aec4de; box-shadow:0 3px 10px #1e386819 }
 .zoom { position:absolute; display:grid; place-content:center; right:.3rem; bottom:.3rem; background:#fff; color:var(--blue); width:1.8rem; height:1.8rem; border:1px solid var(--line); border-radius:.25rem; opacity:0; transition:opacity .18s }
 .zoom svg { width:1.15rem; height:1.15rem }
@@ -132,6 +145,9 @@ h3 a:hover { color:var(--blue) }
 .paper-date span { padding-inline:.1rem }
 .venue { display:inline-block; padding:.12rem .42rem; margin-right:.2rem; background:var(--blue); color:white; border-radius:.18rem; font:600 .82rem/1.35 var(--ui); letter-spacing:.02em }
 .venue + span { color:var(--blue); font-size:.9rem }
+/* The compact list has no images. Keep its inline label and show only one filled badge per card. */
+#papers:not(.list-view) .venue { background:none; color:var(--blue); padding:0; margin-right:.14rem; font:700 .93rem/1.4 var(--text); letter-spacing:normal }
+#papers:not(.list-view) .venue + span { color:var(--muted) }
 .paper-links { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin:.6rem 0; font:.875rem/1.45 var(--ui) }
 .paper-links a, .citation-toggle { display:inline-flex; align-items:center; gap:.33rem; min-height:1.82rem; padding:.14rem .48rem; border-radius:.27rem; color:var(--blue); border:1px solid #d6e0ec; background:#fff; text-decoration:none }
 .paper-links a:hover, .citation-toggle:hover, .citation-toggle[aria-expanded=true] { background:#f4f8ff; border-color:#95b0d6 }
@@ -267,6 +283,7 @@ html[lang=zh-CN] .paper-links, html[lang=zh-CN] .view-switch button { font-size:
   .view-switch { gap:.72rem }
   .view-switch button { font-size:.855rem }
   .paper { grid-template-columns:1fr; gap:.88rem; padding:1.45rem 0 }
+  .venue-ribbon { font-size:.8rem; padding-inline:.8rem }
   .paper-title { font-size:1.095rem }
   .paper-links { flex-wrap:wrap; gap:.44rem }
   .paper-links a, .citation-toggle { min-height:2rem }
