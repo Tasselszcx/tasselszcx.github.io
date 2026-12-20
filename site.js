@@ -26,7 +26,7 @@ const iclr2027 = {
 const institutions = {
   imperial:  ['Imperial', 'Imperial College London', '帝国理工', '帝国理工学院'],
   ustc:      ['USTC', 'University of Science and Technology of China', '中科大', '中国科学技术大学'],
-  meituan:   ['Meituan', 'Meituan', '美团', '美团'],
+  meituan:   ['Meituan LongCat', 'Meituan LongCat', '美团 LongCat', '美团 LongCat'],
   tsinghua:  ['Tsinghua', 'Tsinghua University', '清华', '清华大学'],
   pku:       ['PKU', 'Peking University', '北大', '北京大学'],
   zju:       ['ZJU', 'Zhejiang University', '浙大', '浙江大学'],
@@ -53,13 +53,17 @@ const institutions = {
   scnu:      ['SCNU', 'South China Normal University', '华南师大', '华南师范大学']
 };
 
+// Show industry partners first without changing the author indices or the byline.
+const industryPartners = new Set(['meituan', 'bytedance', 'travelsky', 'quwan']);
+const institutionMarks = {imperial:'imperial.svg', meituan:'longcat.svg'};
+
 // Affiliation values are 1-based positions in each paper’s author list.
 const papers = [
   {
     id:'2610.13755', forum:'zAy99Hyyja', venue:iclr2027, citeKey:'zhang2027mcgpo',
     title:'Matched-Context Group Policy Optimization for LLM Agent Training',
     authors:['Chenxu Zhang','Yaorui Shi','Wenlong Zhang','Jianchao Tan','Zihan Wang','Yiming Cheng'],
-    affiliations:{imperial:[1], ustc:[2,3,4], meituan:[1,2,5], tsinghua:[5,6]},
+    affiliations:{imperial:[1], sjtu:[2,3,4], meituan:[1,2,5], tsinghua:[5,6]},
     altZh:'MCGPO 的上下文匹配、验证与策略优化流程。',
     descriptionZh:'MCGPO 比较智能体在相近任务阶段、相似状态下采取的动作，并借助其他执行轨迹的结果，学习应优先选择哪种动作。',
     image:'mcgpo.png', dimensions:[2047,974],
@@ -215,9 +219,11 @@ function authorName(author) {
 // Each institution is included once, even when several authors share it.
 function affiliationRow(paper) {
   if (!paper.affiliations) return '';
-  const entries = Object.entries(paper.affiliations);
+  const entries = Object.entries(paper.affiliations).sort(([a], [b]) =>
+    Number(industryPartners.has(b)) - Number(industryPartners.has(a))
+  );
   const mark = key => {
-    const file = key === 'imperial' ? 'imperial.svg' : 'affiliations/' + key + '.png';
+    const file = institutionMarks[key] || 'affiliations/' + key + '.png';
     return `<img src="assets/logos/${file}" alt="" width="18" height="18" loading="lazy">`;
   };
   const labels = entries.slice(0, 4).map(([key], i) => {
