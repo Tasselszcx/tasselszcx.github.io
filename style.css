@@ -111,12 +111,20 @@ main p a:hover, .news a:hover { text-decoration-color:currentColor }
 .view-switch svg { width:1rem; height:1rem }
 .view-switch button[aria-pressed=true], .view-switch button:hover { color:var(--blue); text-decoration:underline; text-underline-offset:.32rem }
 .section-note b, .authors sup { color:var(--blue) }
-.paper { display:grid; grid-template-columns:minmax(0,40fr) minmax(0,60fr); gap:0 1.6rem; align-items:center; padding:1.5rem 0; border-bottom:1px solid var(--rule) }
+.paper { display:grid; grid-template-columns:minmax(0,46fr) minmax(0,54fr); gap:0 1.6rem; align-items:center; padding:1.5rem 0; border-bottom:1px solid var(--rule) }
 .paper:target .paper-title a { color:var(--blue) }
 .paper:last-child { border-bottom:0; padding-bottom:0 }
 .paper-image, .paper-content { min-width:0 }
 .overview-button { display:block; position:relative; width:100%; cursor:zoom-in; background:#fff; border:1px solid var(--rule); padding:.34rem; border-radius:.32rem; box-shadow:0 2px 6px #1e386809; transition:border-color .2s ease,box-shadow .2s ease }
 .overview-button img { width:100%; height:auto }
+/* The CreativeBench PDF has uneven white margins. Frame just the artwork
+   (x=48..1998, y=48..1344 on the 2070×1464 original) in the preview. */
+.overview-frame { display:block; overflow:hidden }
+[data-overview="wang2027creativebench"] .overview-frame img {
+  max-width:none;
+  width:calc(100% * 2070 / 1950);
+  margin:calc(-100% * 48 / 1950) 0 calc(-100% * 120 / 1950) calc(-100% * 48 / 1950);
+}
 /* Use the image edge for the conference label, leaving the diagram and full-size view clear. */
 .venue-ribbon {
   position:absolute; top:-.78rem; left:-.4rem; z-index:1;
@@ -279,7 +287,7 @@ html[lang=zh-CN] .paper-links, html[lang=zh-CN] .view-switch button { font-size:
   .avatar { width:9.95rem }
   .profile-info a { font-size:.9rem; gap:.57rem }
   .interests { grid-template-columns:minmax(0,1fr) 23%; gap:.45rem }
-  .paper { gap:0 1.3rem }
+  .paper { grid-template-columns:minmax(0,43fr) minmax(0,57fr); gap:0 1.3rem }
 }
 @media (max-width:60rem) {
   :root { --header:3.5rem }
