@@ -23,9 +23,9 @@ const iclr2027 = {
   short:'ICLR 2027', name:'International Conference on Learning Representations', year:2027
 };
 // Short label, English full name, Chinese full name, optional Chinese brand label.
-// University acronyms are shared by both languages.
+// Both languages use Imperial and the other universities' acronyms.
 const institutions = {
-  imperial:  ['ICL', 'Imperial College London', '帝国理工学院'],
+  imperial:  ['Imperial', 'Imperial College London', '帝国理工学院'],
   ustc:      ['USTC', 'University of Science and Technology of China', '中国科学技术大学'],
   meituan:   ['Meituan LongCat', 'Meituan LongCat', '美团 LongCat', '美团 LongCat'],
   tsinghua:  ['THU', 'Tsinghua University', '清华大学'],
