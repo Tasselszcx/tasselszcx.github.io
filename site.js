@@ -22,36 +22,37 @@ newsToggle.addEventListener('click', () => {
 const iclr2027 = {
   short:'ICLR 2027', name:'International Conference on Learning Representations', year:2027
 };
-// Label, full name, Chinese label and Chinese full name. The summary uses only the short forms.
+// Short label, English full name, Chinese full name, optional Chinese brand label.
+// University acronyms are shared by both languages.
 const institutions = {
-  imperial:  ['Imperial', 'Imperial College London', '帝国理工', '帝国理工学院'],
-  ustc:      ['USTC', 'University of Science and Technology of China', '中科大', '中国科学技术大学'],
+  imperial:  ['ICL', 'Imperial College London', '帝国理工学院'],
+  ustc:      ['USTC', 'University of Science and Technology of China', '中国科学技术大学'],
   meituan:   ['Meituan LongCat', 'Meituan LongCat', '美团 LongCat', '美团 LongCat'],
-  tsinghua:  ['Tsinghua', 'Tsinghua University', '清华', '清华大学'],
-  pku:       ['PKU', 'Peking University', '北大', '北京大学'],
-  zju:       ['ZJU', 'Zhejiang University', '浙大', '浙江大学'],
-  ucl:       ['UCL', 'University College London', 'UCL', '伦敦大学学院'],
-  ucas:      ['UCAS', 'University of the Chinese Academy of Sciences', '国科大', '中国科学院大学'],
-  fudan:     ['Fudan', 'Fudan University', '复旦', '复旦大学'],
-  ecnu:      ['ECNU', 'East China Normal University', '华东师大', '华东师范大学'],
-  sjtu:      ['SJTU', 'Shanghai Jiao Tong University', '上海交大', '上海交通大学'],
-  travelsky: ['TravelSky', 'TravelSky Technology Limited', '中国航信', '中国民航信息网络股份有限公司'],
-  hhu:       ['Hohai', 'Hohai University', '河海大学', '河海大学'],
-  smu:       ['SMU', 'Singapore Management University', '新加坡管理大学', '新加坡管理大学'],
-  ucsd:      ['UC San Diego', 'University of California San Diego', 'UCSD', '加州大学圣迭戈分校'],
-  sii:       ['SII', 'Shanghai Innovation Institute', '上海创智', '上海创智学院'],
-  cqu:       ['CQU', 'Chongqing University', '重庆大学', '重庆大学'],
-  uga:       ['UGA', 'University of Georgia', '佐治亚大学', '佐治亚大学'],
-  whu:       ['Wuhan', 'Wuhan University', '武大', '武汉大学'],
-  cuhksz:    ['CUHK-Shenzhen', 'The Chinese University of Hong Kong, Shenzhen', '港中大（深圳）', '香港中文大学（深圳）'],
-  kaust:     ['KAUST', 'King Abdullah University of Science and Technology', 'KAUST', '阿卜杜拉国王科技大学'],
-  berkeley:  ['UC Berkeley', 'University of California, Berkeley', 'UC Berkeley', '加州大学伯克利分校'],
+  tsinghua:  ['THU', 'Tsinghua University', '清华大学'],
+  pku:       ['PKU', 'Peking University', '北京大学'],
+  zju:       ['ZJU', 'Zhejiang University', '浙江大学'],
+  ucl:       ['UCL', 'University College London', '伦敦大学学院'],
+  ucas:      ['UCAS', 'University of the Chinese Academy of Sciences', '中国科学院大学'],
+  fudan:     ['FDU', 'Fudan University', '复旦大学'],
+  ecnu:      ['ECNU', 'East China Normal University', '华东师范大学'],
+  sjtu:      ['SJTU', 'Shanghai Jiao Tong University', '上海交通大学'],
+  travelsky: ['TravelSky', 'TravelSky Technology Limited', '中国民航信息网络股份有限公司', '中国航信'],
+  hhu:       ['HHU', 'Hohai University', '河海大学'],
+  smu:       ['SMU', 'Singapore Management University', '新加坡管理大学'],
+  ucsd:      ['UCSD', 'University of California San Diego', '加州大学圣迭戈分校'],
+  sii:       ['SII', 'Shanghai Innovation Institute', '上海创智学院'],
+  cqu:       ['CQU', 'Chongqing University', '重庆大学'],
+  uga:       ['UGA', 'University of Georgia', '佐治亚大学'],
+  whu:       ['WHU', 'Wuhan University', '武汉大学'],
+  cuhksz:    ['CUHK-SZ', 'The Chinese University of Hong Kong, Shenzhen', '香港中文大学（深圳）'],
+  kaust:     ['KAUST', 'King Abdullah University of Science and Technology', '阿卜杜拉国王科技大学'],
+  berkeley:  ['UCB', 'University of California, Berkeley', '加州大学伯克利分校'],
   bytedance: ['ByteDance', 'ByteDance', '字节跳动', '字节跳动'],
-  buaa:      ['Beihang', 'Beihang University', '北航', '北京航空航天大学'],
-  quwan:     ['Quwan', 'Quwan Group', '趣丸', '趣丸集团'],
-  uw:        ['UW', 'University of Washington', '华盛顿大学', '华盛顿大学'],
-  northwestern:['Northwestern', 'Northwestern University', '美国西北大学', '美国西北大学'],
-  scnu:      ['SCNU', 'South China Normal University', '华南师大', '华南师范大学']
+  buaa:      ['BUAA', 'Beihang University', '北京航空航天大学'],
+  quwan:     ['Quwan', 'Quwan Group', '趣丸集团', '趣丸'],
+  uw:        ['UW', 'University of Washington', '华盛顿大学'],
+  northwestern: ['NU', 'Northwestern University', '美国西北大学'],
+  scnu:      ['SCNU', 'South China Normal University', '华南师范大学']
 };
 
 // Feature these partners first. TravelSky retains its last position on EGAS.
@@ -259,11 +260,11 @@ function affiliationRow(paper) {
     return `<img src="assets/logos/${file}" alt="" width="18" height="18" loading="lazy">`;
   };
   const labels = entries.slice(0, 4).map(([key], i) => {
-    const [name, , zh] = institutions[key];
+    const [name, , , zh = name] = institutions[key];
     return `<span class="org-name" data-position="${i+1}">${mark(key)}<span data-zh="${escapeHTML(zh)}">${escapeHTML(name)}</span></span>`;
   }).join('');
   const rows = entries.map(([key, indices]) => {
-    const [,name, ,zh] = institutions[key];
+    const [, name, zh] = institutions[key];
     const authors = indices.map(i => escapeHTML(paper.authors[i-1].replace('*',''))).join(', ');
     return `<li>${mark(key)}<div><span data-zh="${escapeHTML(zh)}">${escapeHTML(name)}</span>
       <span class="org-authors" lang="en">${authors}</span></div></li>`;
