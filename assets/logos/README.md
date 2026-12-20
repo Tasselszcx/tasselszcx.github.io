@@ -27,6 +27,7 @@ The marks in `affiliations/` come from the linked institutions, except for Tsing
 - [`hhu.png`](https://www.hhu.edu.cn/_upload/tpl/05/df/1503/template1503/favicon.ico)
 - [`kaust.png`](https://www.kaust.edu.sa/favicon.ico)
 - [`meituan.png`](https://s3plus.meituan.net/v1/mss_e2821d7f0cfe4ac1bf9202ecf9590e67/cdn-prod/file:1040877d/favicon-mt.ico)
+- [`northwestern.png`](https://common.northwestern.edu/v8/icons/favicon-180.png)
 - [`pku.png`](https://www.pku.edu.cn/pku_logo_red.png)
 - [`quwan.png`](https://www.quwangroup.com/favicon.ico)
 - [`scnu.png`](https://statics.scnu.edu.cn/statics/images/favicon.ico)

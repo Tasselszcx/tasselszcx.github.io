@@ -152,6 +152,11 @@ h3 a:hover { color:var(--blue) }
 }
 .group-label::after { content:""; height:1px; flex:1; margin-left:.3rem; background:var(--line) }
 .group-count { font-size:.82rem; font-weight:400; letter-spacing:0; color:var(--muted) }
+.group-note { order:1; letter-spacing:0; text-transform:none; color:var(--muted); font:normal .86rem/1.4 var(--text) }
+@media (max-width:24rem) {
+  .group-label:has(.group-note) { flex-wrap:wrap; row-gap:.15rem }
+  .group-note { width:100% }
+}
 .publication-group { margin-top:1.15rem }
 .publication-group + .publication-group { margin-top:2.4rem }
 .paper-content { container-type:inline-size }

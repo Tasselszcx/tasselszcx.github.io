@@ -50,11 +50,12 @@ const institutions = {
   buaa:      ['Beihang', 'Beihang University', '北航', '北京航空航天大学'],
   quwan:     ['Quwan', 'Quwan Group', '趣丸', '趣丸集团'],
   uw:        ['UW', 'University of Washington', '华盛顿大学', '华盛顿大学'],
+  northwestern:['Northwestern', 'Northwestern University', '美国西北大学', '美国西北大学'],
   scnu:      ['SCNU', 'South China Normal University', '华南师大', '华南师范大学']
 };
 
-// Show industry partners first without changing the author indices or the byline.
-const industryPartners = new Set(['meituan', 'bytedance', 'travelsky', 'quwan']);
+// Feature these partners first. TravelSky retains its last position on EGAS.
+const industryPartners = new Set(['meituan', 'bytedance', 'quwan']);
 const institutionMarks = {imperial:'imperial.svg', meituan:'longcat.svg'};
 
 // Affiliation values are 1-based positions in each paper’s author list.
@@ -177,6 +178,37 @@ const papers = [
   },
 ];
 
+// Projects have their own public pages. An optional arXiv ID enables the Paper link.
+const projects = [
+  {
+    key:'rsi-kernel', project:'https://tasselszcx.github.io/RSI-Kernel/',
+    blog:'https://tasselszcx.github.io/RSI-Kernel/blog/',
+    title:'RSI-Kernel: Understanding the “Recursive” in Recursive Self-Improvement: Lessons from Automated Kernel Optimization',
+    authors:['Chenxu Zhang','Jianchao Tan','Jiayu Qin','Pingwei Sun','Zixu Jiang','Yuxuan Sun','Haolin Chu','Jiacheng Li','Qunchao Lin','Tao Zhang','Shipeng Bai','Chao Zhang','Kefeng Zhang','Yuchen Xie','Xunliang Cai'],
+    corresponding:[1,2],
+    affiliations:{meituan:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], imperial:[1]},
+    image:'rsi-kernel-overview.png', dimensions:[1600,1665],
+    alt:'RSI-Kernel searches for faster kernels on hardware, learns rules from past runs and tests their transfer across ten operators.',
+    altZh:'RSI-Kernel 双循环优化框架、五类十个算子，以及等预算评测、长程搜索和策略继承实验。',
+    description:'Can an agent pass its optimization experience on to its successor? RSI-Kernel tests kernel changes on hardware, then turns successes and failures into rules for the next round of search.',
+    descriptionZh:'下一代智能体能继承上一代的优化经验吗？RSI-Kernel 在真实硬件上验证算子改动，再从成功和失败的尝试中提炼规则，指导下一轮搜索。'
+  },
+  {
+    key:'memdelta', project:'https://tasselszcx.github.io/MemDelta/',
+    code:'https://github.com/Tasselszcx/MemDelta', models:'https://huggingface.co/Tassels-zcx/MemDelta',
+    title:'MemDelta: Learning Long-Term Parametric Memory for LLM Agents through Selective Delta-Rule Updates',
+    authors:['Chenxu Zhang','Weihan Peng','Pingwei Sun','Jianchao Tan','Han Luo','Xincheng Wei','Jiaxin Guo','Yiyan Peng','Kefeng Zhang','Yuchen Xie','Xunliang Cai'],
+    corresponding:[1,4],
+    affiliations:{meituan:[1,3,4,6,9,10,11], imperial:[1], sjtu:[2], uw:[5], fudan:[7], northwestern:[8]},
+    image:'memdelta-overview.png', dimensions:[2277,1242],
+    alt:'MemDelta combines a delta-rule writer and a selective write gate, then decodes the memory into a reusable LoRA adapter.',
+    altZh:'MemDelta 的训练过程、Delta 规则写入器、选择性写入门和可复用的 LoRA 适配器。',
+    description:'MemDelta separates what to revise from how strongly to write it. Across sessions, an agent can update a changed preference while preserving unrelated facts in a fixed 352 KiB memory.',
+    descriptionZh:'用户改变一项偏好时，智能体怎样记住这次变化，又保留其他事实？MemDelta 分别学习要修改的内容和写入强度，跨会话记忆始终保持在 352 KiB。'
+  }
+];
+const entriesByKey = new Map([...papers, ...projects].map(entry => [entry.key, entry]));
+
 const escapeHTML = value => value.replace(/[&<>"']/g, ch => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
 })[ch]);
@@ -209,9 +241,9 @@ function citation(paper) {
   ].join('\n');
 }
 
-function authorName(author) {
+function authorName(author, corresponding) {
   const name = escapeHTML(author.replace('*', ''));
-  const mark = author.endsWith('*') ? '<sup>*</sup>' : '';
+  const mark = (author.endsWith('*') ? '<sup>*</sup>' : '') + (corresponding ? '<sup>†</sup>' : '');
   const tag = name === 'Chenxu Zhang' ? 'strong' : 'span';
   return '<' + tag + '>' + name + mark + '</' + tag + '>';
 }
@@ -255,6 +287,9 @@ function affiliationRow(paper) {
 
 const paperList = document.querySelector('#papers');
 const icon = {
+  project: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>',
+  blog: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v15h15v-6M4 5h7M8 16l1-4 10-10 3 3-10 10zM17 4l3 3"/></svg>',
+  models: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>',
   paper: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h6"/></svg>',
   arxiv: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 15 16M5 20 19 4M3 10l7 8"/></svg>',
   pdf: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>',
@@ -264,14 +299,35 @@ const icon = {
   copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>'
 };
 
-function renderPaper(p) {
-  const title = escapeHTML(p.title);
+function renderResources(p) {
+  if (p.project) {
+    return `<div class="paper-links">
+      <a href="${p.project}" data-zh="{0}项目主页">${icon.project}Project</a>
+      ${p.id ? `<a href="${paperURL(p)}" data-zh="{0}论文">${icon.paper}Paper</a>` : ''}
+      ${p.blog ? `<a href="${p.blog}" data-zh="{0}技术博客">${icon.blog}Blog</a>` : ''}
+      ${p.code ? `<a href="${p.code}" data-zh="{0}代码">${icon.code}Code</a>` : ''}
+      ${p.models ? `<a href="${p.models}" data-zh="{0}模型权重">${icon.models}Models</a>` : ''}
+    </div>`;
+  }
   const paperUrl = paperURL(p);
   const pdfUrl = p.forum ? 'https://openreview.net/pdf?id=' + p.forum : 'https://arxiv.org/pdf/' + p.id;
   const status = p.doi ? '<span data-zh="已发表">Published</span>' : '<span data-zh="已录用">Accepted</span>';
   const venueLine = p.venue
     ? `<strong class="venue">${escapeHTML(p.venue.short)}</strong> ${status}`
     : `<time datetime="20${p.id.slice(0, 2)}-${p.id.slice(2, 4)}">${p.month}</time>`;
+  return `<p class="paper-date${p.venue ? ' peer-reviewed' : ''}">${venueLine}</p>
+    <div class="paper-links">
+      ${p.forum ? `<a href="${paperUrl}">${icon.paper}OpenReview</a>` : `<a href="${paperUrl}">${icon.paper}${p.doi ? 'ACM' : 'arXiv'}</a>`}
+      <a href="${pdfUrl}">${icon.pdf}PDF</a>
+      ${(p.forum || p.doi) && p.id ? `<a href="https://arxiv.org/abs/${p.id}">${icon.arxiv}arXiv</a>` : ''}
+      ${p.code ? `<a href="${p.code}" data-zh="{0}代码">${icon.code}Code</a>` : ''}
+      <button class="citation-toggle" type="button" aria-expanded="false" aria-controls="cite-${p.key}">${icon.cite}BibTeX</button>
+    </div>`;
+}
+
+function renderPaper(p) {
+  const title = escapeHTML(p.title);
+  const url = p.project || paperURL(p);
   return `<article class="paper" id="${p.key}">
     <div class="paper-image">
       <button class="overview-button" type="button" data-overview="${p.key}" aria-label="Enlarge overview: ${title}" data-zh-label="放大论文概览图：${title}">
@@ -281,26 +337,17 @@ function renderPaper(p) {
       </button>
     </div>
     <div class="paper-content">
-      <h3 class="paper-title" lang="en"><a href="${paperUrl}">${title}</a></h3>
-      <p class="authors" lang="en">${p.authors.map(authorName).join(', ')}</p>
+      <h3 class="paper-title" lang="en"><a href="${url}">${title}</a></h3>
+      <p class="authors" lang="en">${p.authors.map((name,i) => authorName(name, p.corresponding?.includes(i+1))).join(', ')}</p>
       ${affiliationRow(p)}
       <p class="paper-desc" data-zh="${escapeHTML(p.descriptionZh)}">${escapeHTML(p.description)}</p>
-      <div class="paper-footer">
-        <p class="paper-date${p.venue ? ' peer-reviewed' : ''}">${venueLine}</p>
-        <div class="paper-links">
-          ${p.forum ? `<a href="${paperUrl}">${icon.paper}OpenReview</a>` : `<a href="${paperUrl}">${icon.paper}${p.doi ? 'ACM' : 'arXiv'}</a>`}
-          <a href="${pdfUrl}">${icon.pdf}PDF</a>
-          ${(p.forum || p.doi) && p.id ? `<a href="https://arxiv.org/abs/${p.id}">${icon.arxiv}arXiv</a>` : ''}
-          ${p.code ? `<a href="${p.code}" data-zh="{0}代码">${icon.code}Code</a>` : ''}
-          <button class="citation-toggle" type="button" aria-expanded="false" aria-controls="cite-${p.key}">${icon.cite}BibTeX</button>
-        </div>
-      </div>
+      <div class="paper-footer">${renderResources(p)}</div>
     </div>
-    <div class="citation" id="cite-${p.key}" hidden>
+    ${p.project ? '' : `<div class="citation" id="cite-${p.key}" hidden>
       <div class="citation-top"><span data-zh="引用信息">Bibliographic citation</span><button type="button" class="copy" data-zh="{0} 复制 BibTeX">${icon.copy} Copy BibTeX</button></div>
       <pre tabindex="0">${escapeHTML(citation(p))}</pre>
       <span class="copy-status" role="status"></span>
-    </div>
+    </div>`}
   </article>`;
 }
 
@@ -309,12 +356,15 @@ const published = papers.filter(paper => paper.venue);
 const preprints = papers.filter(paper => !paper.venue);
 function renderGroup(entries, name, zh) {
   if (!entries.length) return '';
+  const note = entries.some(p => p.corresponding)
+    ? '<span class="group-note" data-zh="† 通讯作者">† Corresponding author</span>' : '';
   return `<div class="publication-group" role="group" aria-label="${name}" data-zh-label="${zh}">
-    <div class="group-label"><span data-zh="${zh}">${name}</span><span class="group-count">${entries.length}</span></div>
+    <div class="group-label"><span data-zh="${zh}">${name}</span><span class="group-count">${entries.length}</span>${note}</div>
     ${entries.map(renderPaper).join('')}
   </div>`;
 }
 paperList.innerHTML = renderGroup(published, 'Peer-reviewed', '已录用与已发表') +
+  renderGroup(projects, 'Research projects', '研究项目') +
   renderGroup(preprints, 'Preprints', '预印本');
 
 const viewButtons = document.querySelectorAll('.paper-tools .view-switch button');
@@ -397,7 +447,7 @@ figureSwitch.addEventListener('click', event => {
 });
 paperList.querySelectorAll('.overview-button').forEach(button => {
   button.addEventListener('click', () => {
-    activePaper = papers.find(p => p.key === button.dataset.overview);
+    activePaper = entriesByKey.get(button.dataset.overview);
     dialog.querySelector('h2').textContent = activePaper.title;
     figureSwitch.hidden = !activePaper.method;
     showFigure('concept');
