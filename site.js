@@ -363,7 +363,7 @@ function renderGroup(entries, name, zh) {
     ${entries.map(renderPaper).join('')}
   </div>`;
 }
-paperList.innerHTML = renderGroup(published, 'Peer-reviewed', '已录用与已发表') +
+paperList.innerHTML = renderGroup(published, 'Accepted', '已录用与已发表') +
   renderGroup(projects, 'Research projects', '研究项目') +
   renderGroup(preprints, 'Preprints', '预印本');
 
