@@ -28,7 +28,7 @@ The overview figures come from the respective authors’ original papers, as lin
 - [CreativeBench2.0](https://openreview.net/forum?id=l9Zt4H8wXT), Zihan Wang et al., overview rendered from the authors’ PDF
 - [EGAS](https://openreview.net/forum?id=yyYMYQ71BC), Jiaxin Guo et al., Figure 1, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), cropped to the figure
 - [Seeing Is Coding (CodeOCR)](https://doi.org/10.1145/3832167), Yuling Shi et al., [Figure 3](https://arxiv.org/html/2602.01785v3/Overview.png), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), unmodified
-- [MinCPSD](https://arxiv.org/html/2612.17933v1), Jiahui Li et al., Figure 3
+- [MinCPSD](https://arxiv.org/html/2612.17933v1), Jiahui Li et al., [Figure 1 from the project repository](https://github.com/jimmylihui/MinCPSD/blob/main/assets/trace_landscape.png) and Figure 3
 - [TeachRSI²](https://arxiv.org/html/2611.38690v1), Ke He et al., Figure 2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), unmodified
 - [SkillLifeBench](https://arxiv.org/html/2610.35215v1), Chenxu Zhang et al., Figure 1
 - [MCGPO](https://arxiv.org/html/2610.13755v1), Chenxu Zhang et al., Figure 2

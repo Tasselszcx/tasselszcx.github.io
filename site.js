@@ -71,10 +71,15 @@ const papers = [
     id:'2612.17933', month:'Dec 2026', key:'li2026mincpsd',
     title:'MinCPSD: Distillation of a Black-Box Model into a Thinking Model with Minimal Contrastive On-Policy Self-Distillation',
     authors:['Jiahui Li*','Chenxu Zhang*','Jin Lu','Fei Dou'],
-    altZh:'学生在自蒸馏中对比教师纠错提示与对照文本。',
+    altZh:'MinCPSD 从学生自己的推理轨迹出发，只修改出错的一步。蓝线和红线分别表示 OPSD 和 MinCPSD 的目标。',
+    alt:'The red MinCPSD path corrects one step of the student’s own reasoning. The blue OPSD path targets a more distant solution.',
     descriptionZh:'黑盒教师指出学生推理出错的环节。学生只需一条简短提示，就能从自己的尝试中学习，无需查看教师的完整解答。',
-    image:'mincpsd-overview.svg', dimensions:[3579,1038], wide:true,
-    alt:'A teacher diagnoses a failed attempt. The student compares guidance against a control note during self-distillation.',
+    image:'mincpsd-trace.png', dimensions:[1043,682],
+    method:{
+      image:'mincpsd-overview.svg', wide:true,
+      alt:'A teacher diagnoses a failed attempt. The student compares guidance against a control note during self-distillation.',
+      altZh:'学生在自蒸馏中对比教师纠错提示与对照文本。'
+    },
     description:'A black-box teacher identifies where a student’s reasoning went wrong. The student uses a short hint to learn from its own attempts without seeing the teacher’s full solution.',
     code:'https://github.com/jimmylihui/MinCPSD'
   },
@@ -181,15 +186,14 @@ paperList.innerHTML = papers.map(p => {
   const venueLine = p.venue
     ? `<strong class="venue">${escapeHTML(p.venue.short)}</strong> ${status}`
     : `<em data-zh="arXiv 预印本">arXiv preprint</em> <span aria-hidden="true">·</span> <time datetime="20${p.id.slice(0, 2)}-${p.id.slice(2, 4)}">${p.month}</time>`;
-  const overview = `<div class="paper-image">
+  return `<article class="paper" id="${p.key}">
+    <div class="paper-image">
       <button class="overview-button" type="button" data-overview="${p.key}" aria-label="Enlarge overview: ${title}" data-zh-label="放大论文概览图：${title}">
         ${p.venue ? `<span class="venue-ribbon" lang="en" aria-hidden="true">${escapeHTML(p.venue.short)}</span>` : ''}
         <img src="assets/${p.image}" alt="${escapeHTML(p.alt)}" data-zh-alt="${escapeHTML(p.altZh)}" loading="lazy" width="${p.dimensions[0]}" height="${p.dimensions[1]}">
         <span class="zoom" aria-hidden="true">${icon.expand}</span>
       </button>
-    </div>`;
-  return `<article class="paper${p.wide ? ' paper-wide' : ''}" id="${p.key}">
-    ${p.wide ? '' : overview}
+    </div>
     <div class="paper-content">
       <h3 class="paper-title" lang="en"><a href="${paperUrl}">${title}</a></h3>
       <p class="authors" lang="en">${p.authors.map(authorName).join(', ')}</p>
@@ -201,7 +205,6 @@ paperList.innerHTML = papers.map(p => {
         ${p.code ? `<a href="${p.code}" data-zh="{0}代码">${icon.code}Code</a>` : ''}
         <button class="citation-toggle" type="button" aria-expanded="false" aria-controls="cite-${p.key}">${icon.cite}BibTeX</button>
       </div>
-      ${p.wide ? overview : ''}
       <p class="paper-desc" data-zh="${escapeHTML(p.descriptionZh)}">${escapeHTML(p.description)}</p>
     </div>
     <div class="citation" id="cite-${p.key}" hidden>
@@ -212,7 +215,7 @@ paperList.innerHTML = papers.map(p => {
   </article>`;
 }).join('');
 
-const viewButtons = document.querySelectorAll('.view-switch button');
+const viewButtons = document.querySelectorAll('.paper-tools .view-switch button');
 function switchView(view) {
   paperList.classList.toggle('list-view', view === 'list');
   viewButtons.forEach(button => {
@@ -256,6 +259,10 @@ dialog.className = 'overview-dialog';
 dialog.setAttribute('aria-labelledby', 'overview-title');
 dialog.innerHTML = `
   <div class="dialog-header"><h2 id="overview-title" lang="en"></h2><button type="button" aria-label="Close overview" data-zh-label="关闭概览图">×</button></div>
+  <div class="view-switch figure-switch" role="group" aria-label="Paper figures" data-zh-label="论文插图" hidden>
+    <button type="button" data-figure="concept" data-zh="图 1 · 核心思路">Fig. 1 · Concept</button>
+    <button type="button" data-figure="method" data-zh="图 3 · 训练流程">Fig. 3 · Method</button>
+  </div>
   <div class="overview-viewport" aria-labelledby="overview-title"><img alt=""></div>
   <p class="pan-hint" data-zh="↔ 左右滑动查看完整示意图">↔ Scroll sideways to explore the diagram</p>
   <a class="open-original" data-zh="查看原图" target="_blank" rel="noopener">View full-size image</a>`;
@@ -267,20 +274,36 @@ function updateOverviewScroll() {
   viewport.tabIndex = scrollable ? 0 : -1;
 }
 new ResizeObserver(updateOverviewScroll).observe(viewport);
+const figureSwitch = dialog.querySelector('.figure-switch');
+let activePaper;
+function showFigure(name) {
+  const figure = name === 'method' ? activePaper.method : activePaper;
+  figureSwitch.querySelectorAll('button').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.figure === name));
+  });
+  viewport.classList.toggle('wide', Boolean(figure.wide));
+  const image = viewport.querySelector('img');
+  image.alt = chinese() ? figure.altZh : figure.alt;
+  image.src = 'assets/' + figure.image;
+  dialog.querySelector('.open-original').href = image.src;
+  viewport.scrollLeft = 0;
+  updateOverviewScroll();
+}
+figureSwitch.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (button) showFigure(button.dataset.figure);
+});
 paperList.querySelectorAll('.overview-button').forEach(button => {
   button.addEventListener('click', () => {
-    const paper = papers.find(p => p.key === button.dataset.overview);
-    viewport.classList.toggle('wide', Boolean(paper.wide));
-    dialog.querySelector('h2').textContent = paper.title;
-    dialog.querySelector('img').src = 'assets/' + paper.image;
-    dialog.querySelector('img').alt = button.querySelector('img').alt;
-    dialog.querySelector('.open-original').href = 'assets/' + paper.image;
+    activePaper = papers.find(p => p.key === button.dataset.overview);
+    dialog.querySelector('h2').textContent = activePaper.title;
+    figureSwitch.hidden = !activePaper.method;
+    showFigure('concept');
     dialog.showModal();
-    viewport.scrollLeft = 0;
     updateOverviewScroll();
   });
 });
-dialog.querySelector('button').addEventListener('click', () => dialog.close());
+dialog.querySelector('.dialog-header button').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', e => {
   if (e.target !== dialog) return;
   const r = dialog.getBoundingClientRect();
