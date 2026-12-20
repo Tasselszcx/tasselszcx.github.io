@@ -153,6 +153,16 @@ h3 a:hover { color:var(--blue) }
 .paper-links a:hover, .citation-toggle:hover, .citation-toggle[aria-expanded=true] { background:#f4f8ff; border-color:#95b0d6 }
 .paper-links svg,.paper-links img { width:.94rem; height:.94rem }
 .paper-desc { font-size:.975rem; line-height:1.52; text-wrap:pretty }
+/* Panoramic figures sit below the publication header at full column width. */
+.paper-wide { grid-template-columns:minmax(0,1fr) }
+.paper-wide .paper-image { margin:.95rem 0 .8rem }
+@media (min-width:45.01rem) {
+  #papers:not(.list-view) .paper-wide .paper-content {
+    display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:1rem;
+  }
+  .paper-wide .paper-title, .paper-wide .paper-image, .paper-wide .paper-desc { grid-column:1/-1 }
+  .paper-wide .paper-links { grid-column:2; grid-row:2/4; align-self:center; margin:.45rem 0 0 }
+}
 .list-view .paper { grid-template-columns:1fr; padding:1.12rem 0 }
 .list-view .paper-image, .list-view .paper-desc { display:none }
 .list-view .paper-links { margin-bottom:0 }
@@ -171,6 +181,9 @@ body:has(dialog[open]) { overflow:hidden }
 .dialog-header button { font:400 1.7rem/1 Arial,sans-serif; width:2.25rem; height:2.25rem; flex:none }
 .dialog-header button:hover { color:var(--blue) }
 .overview-dialog img { width:100%; max-height:72dvh; object-fit:contain }
+.overview-viewport.wide { overflow-x:auto; overscroll-behavior-x:contain }
+.overview-viewport.wide img { min-width:min(67rem,220dvh); max-height:none }
+.pan-hint { margin-top:.5rem; color:var(--muted); font:.82rem/1.5 var(--ui); text-align:center }
 .open-original { display:block; width:max-content; margin:1rem auto 0; font-size:.9rem }
 
 .entries { display:grid }
