@@ -22,11 +22,44 @@ newsToggle.addEventListener('click', () => {
 const iclr2027 = {
   short:'ICLR 2027', name:'International Conference on Learning Representations', year:2027
 };
+// Label, full name, Chinese label and Chinese full name. The summary uses only the short forms.
+const institutions = {
+  imperial:  ['Imperial', 'Imperial College London', '帝国理工', '帝国理工学院'],
+  ustc:      ['USTC', 'University of Science and Technology of China', '中科大', '中国科学技术大学'],
+  meituan:   ['Meituan', 'Meituan', '美团', '美团'],
+  tsinghua:  ['Tsinghua', 'Tsinghua University', '清华', '清华大学'],
+  pku:       ['PKU', 'Peking University', '北大', '北京大学'],
+  zju:       ['ZJU', 'Zhejiang University', '浙大', '浙江大学'],
+  ucl:       ['UCL', 'University College London', 'UCL', '伦敦大学学院'],
+  ucas:      ['UCAS', 'University of the Chinese Academy of Sciences', '国科大', '中国科学院大学'],
+  fudan:     ['Fudan', 'Fudan University', '复旦', '复旦大学'],
+  ecnu:      ['ECNU', 'East China Normal University', '华东师大', '华东师范大学'],
+  sjtu:      ['SJTU', 'Shanghai Jiao Tong University', '上海交大', '上海交通大学'],
+  travelsky: ['TravelSky', 'TravelSky Technology Limited', '中国航信', '中国民航信息网络股份有限公司'],
+  hhu:       ['Hohai', 'Hohai University', '河海大学', '河海大学'],
+  smu:       ['SMU', 'Singapore Management University', '新加坡管理大学', '新加坡管理大学'],
+  ucsd:      ['UC San Diego', 'University of California San Diego', 'UCSD', '加州大学圣迭戈分校'],
+  sii:       ['SII', 'Shanghai Innovation Institute', '上海创智', '上海创智学院'],
+  cqu:       ['CQU', 'Chongqing University', '重庆大学', '重庆大学'],
+  uga:       ['UGA', 'University of Georgia', '佐治亚大学', '佐治亚大学'],
+  whu:       ['Wuhan', 'Wuhan University', '武大', '武汉大学'],
+  cuhksz:    ['CUHK-Shenzhen', 'The Chinese University of Hong Kong, Shenzhen', '港中大（深圳）', '香港中文大学（深圳）'],
+  kaust:     ['KAUST', 'King Abdullah University of Science and Technology', 'KAUST', '阿卜杜拉国王科技大学'],
+  berkeley:  ['UC Berkeley', 'University of California, Berkeley', 'UC Berkeley', '加州大学伯克利分校'],
+  bytedance: ['ByteDance', 'ByteDance', '字节跳动', '字节跳动'],
+  buaa:      ['Beihang', 'Beihang University', '北航', '北京航空航天大学'],
+  quwan:     ['Quwan', 'Quwan Group', '趣丸', '趣丸集团'],
+  uw:        ['UW', 'University of Washington', '华盛顿大学', '华盛顿大学'],
+  scnu:      ['SCNU', 'South China Normal University', '华南师大', '华南师范大学']
+};
+
+// Affiliation values are 1-based positions in each paper’s author list.
 const papers = [
   {
     id:'2610.13755', forum:'zAy99Hyyja', venue:iclr2027, citeKey:'zhang2027mcgpo',
     title:'Matched-Context Group Policy Optimization for LLM Agent Training',
     authors:['Chenxu Zhang','Yaorui Shi','Wenlong Zhang','Jianchao Tan','Zihan Wang','Yiming Cheng'],
+    affiliations:{imperial:[1], ustc:[2,3,4], meituan:[1,2,5], tsinghua:[5,6]},
     altZh:'MCGPO 的上下文匹配、验证与策略优化流程。',
     descriptionZh:'MCGPO 比较智能体在相近任务阶段、相似状态下采取的动作，并借助其他执行轨迹的结果，学习应优先选择哪种动作。',
     image:'mcgpo.png', dimensions:[2047,974],
@@ -38,16 +71,20 @@ const papers = [
     key:'wang2027creativebench', forum:'l9Zt4H8wXT', venue:iclr2027,
     title:'CreativeBench2.0: Benchmarking Creative Method Discovery and Foresight Toward Recursive Self-Improvement',
     authors:['Zihan Wang*','Chenxu Zhang*','Linji Hao','Zhengzhou Cai','Jinyang Wu','Zhiyuan Yao','Zhengxi Lu','Chengcheng Han','Yueqing Sun','Huichi Zhou','Junlin Liu','Xierui SONG','Yujiu Yang'],
+    affiliations:{tsinghua:[1,5,13], imperial:[2], pku:[3], ustc:[4], zju:[6,7], meituan:[9,12], ucl:[10], ucas:[11]},
+    affiliationSource:'OpenReview',
     image:'creativebench2.png', dimensions:[2070,1464],
     alt:'CreativeBench2.0 builds tasks from research repositories and evaluates method discovery and foresight.',
     altZh:'CreativeBench2.0 从科研代码仓库构建任务，分别评估方法发现与效果预测能力。',
-    description:'Can research agents improve a single algorithmic component while keeping the rest of the experiment fixed? Across 50 tasks, we test both hands-on discovery and the ability to predict which methods will fail under distribution shift.',
-    descriptionZh:'固定实验流程，只允许修改一个算法组件，科研智能体能否改进现有方法？我们用 50 个任务评估两种能力，一是通过实验改进方法，二是在不运行代码的情况下预判哪些方法会在数据分布变化时失效。'
+    description:'Across 50 tasks, research agents try to improve one algorithmic component and predict which methods will fail when the data distribution shifts.',
+    descriptionZh:'我们用 50 个任务测试科研智能体能否通过实验改进单个算法组件，以及能否在运行代码前预判哪些方法会在数据分布变化时失效。'
   },
   {
     key:'guo2027egas', forum:'yyYMYQ71BC', venue:iclr2027,
     title:'Generate Multiple Actions, Execute One: Experience-Guided Action Selection for LLM Agent Reinforcement Learning',
     authors:['Jiaxin Guo*','Haosen Dong*','Chenxu Zhang*','Muyang Yan','Run Liu','Xielyu Ni','Xin Peng','Xiaoming Wu','Zhen Dong'],
+    affiliations:{fudan:[1,7,9], ustc:[2,6], imperial:[3], ecnu:[4], sjtu:[5], travelsky:[8]},
+    affiliationSource:'OpenReview',
     image:'egas.png', dimensions:[1950,806],
     alt:'EGAS compares several actions and executes one. The plot shows validation success against training trajectories on ALFWorld.',
     altZh:'EGAS 与线性、树状采样的对比，以及 ALFWorld 验证成功率随训练轨迹数的变化。',
@@ -60,17 +97,19 @@ const papers = [
       volume:'3', number:'ISSTA', pages:'1740--1764', article:'ISSTA076', month:'oct'},
     title:'Seeing Is Coding: On the Effectiveness of Vision Language Models in Code Understanding',
     authors:['Yuling Shi','Chaoxiang Xie','Zhensu Sun','Yeheng Chen','Chenxu Zhang','Longfei Yun','Chengcheng Wan','Hongyu Zhang','David Lo','Xiaodong Gu'],
+    affiliations:{sjtu:[1,4,10], hhu:[2], smu:[3,9], imperial:[5], ucsd:[6], ecnu:[7], sii:[7], cqu:[8]},
     image:'codeocr.png', dimensions:[2028,1264],
     alt:'CodeOCR study design showing four code understanding tasks, visual compression, rendering choices and code recovery.',
     altZh:'CodeOCR 在代码摘要、补全、克隆检测和问答四项任务中比较文本与图像输入，并分析压缩对代码还原的影响。',
-    description:'CodeOCR renders source code as images. On code question answering, Gemini 3 Pro reached 79.5% accuracy using one eighth of the input tokens, compared with 74.8% for plain text. Results varied by model and task.',
-    descriptionZh:'CodeOCR 把源代码渲染成图像。在代码问答任务中，Gemini 3 Pro 只用原文本八分之一的输入词元，准确率就从 74.8% 提升到 79.5%。不同模型和任务的表现有所差异。',
+    description:'With CodeOCR, Gemini 3 Pro scored 79.5% on code QA with compressed images and 74.8% with plain text. The images used one eighth as many input tokens.',
+    descriptionZh:'在代码问答任务中，Gemini 3 Pro 读取 CodeOCR 压缩后的代码图像只需原文本八分之一的输入词元，准确率从 74.8% 提升到 79.5%。',
     code:'https://github.com/YerbaPage/CodeOCR'
   },
   {
     id:'2612.17933', month:'Dec 2026', key:'li2026mincpsd',
     title:'MinCPSD: Distillation of a Black-Box Model into a Thinking Model with Minimal Contrastive On-Policy Self-Distillation',
     authors:['Jiahui Li*','Chenxu Zhang*','Jin Lu','Fei Dou'],
+    affiliations:{uga:[1,3,4], imperial:[2]},
     altZh:'MinCPSD 从学生自己的推理轨迹出发，只修改出错的一步。蓝线和红线分别表示 OPSD 和 MinCPSD 的目标。',
     alt:'The red MinCPSD path corrects one step of the student’s own reasoning. The blue OPSD path targets a more distant solution.',
     descriptionZh:'黑盒教师指出学生推理出错的环节。学生只需一条简短提示，就能从自己的尝试中学习，无需查看教师的完整解答。',
@@ -87,6 +126,7 @@ const papers = [
     id:'2611.38690', month:'Nov 2026', key:'he2026teachrsi2',
     title:'TeachRSI²: Learning Structured Visual Relations for Multimodal Agent Self-Improvement',
     authors:['Ke He*','Yonghan Peng*','Chenxu Zhang*','Xiang Zhang','ZePing Tian','Yuejia Li','Zihan Tan','Qishun Yang','Bin Yang'],
+    affiliations:{whu:[1,2,4,7,9], imperial:[3], cuhksz:[5], kaust:[8], berkeley:[6]},
     altZh:'交替改进智能体框架，并用经过验证的视觉样本训练模型。',
     descriptionZh:'智能体根据教师反馈改进指令和程序。模型再通过同一任务的不同视图，学习哪些答案应随视图变化，哪些应保持不变。',
     image:'teachrsi2-overview.png', dimensions:[1423,772],
@@ -97,6 +137,7 @@ const papers = [
     id:'2610.35215',
     title:'SkillLifeBench: Benchmarking Security Across the Lifecycle of Agent Skills',
     authors:['Chenxu Zhang','Zhou Liu','Wu Xin','Wentao Zhang'], month:'Oct 2026',
+    affiliations:{imperial:[1], pku:[2,3,4]},
     altZh:'技能运行时与全生命周期的配对评估流程。',
     descriptionZh:'网页智能体即使选中了修复后的技能，实际运行的仍可能是旧版。SkillLifeBench 核查实际执行的版本，并评估智能体能否安全完成任务。',
     image:'life.png', dimensions:[2032,1368],
@@ -109,6 +150,7 @@ const papers = [
     id:'2608.10775',
     title:'SkillLens: Visual Skill Cards for Retrieval-Augmented GUI Action Prediction and On-Policy Distillation',
     authors:['Zhou Liu*','Chenxu Zhang*','Ligang Huang','Zeli Su','Zewei Pan','Changhang Tian','Zhaoyang Han','Xing Chen','Yuanfeng Song','Wentao Zhang'], month:'Aug 2026',
+    affiliations:{pku:[1,3,4,7,10], bytedance:[1,8,9], sjtu:[5], imperial:[2], buaa:[6]},
     altZh:'视觉技能卡的构建、推理时检索与 CardDistill 同策略蒸馏流程。',
     descriptionZh:'视觉技能卡将操作指令与界面截图配对。教师在训练时借助卡片指导学生，使学生在推理时无需检索卡片也能执行操作。',
     image:'skilllens-overview.png', dimensions:[2030,1156],
@@ -120,6 +162,7 @@ const papers = [
     id:'2605.30058',
     title:'HEART-Bench: Do LLMs Make Persona-Consistent Decisions?',
     authors:['Weihan Peng*','Chenxu Zhang*','Qianao Wang','Yuling Shi','Heng Lian','Qihong Mao','Jiahao Pang','Chunliang Feng','Bowen Li','Xiaodong Gu'], month:'May 2026',
+    affiliations:{sjtu:[1,4,5,10], imperial:[2], quwan:[3,6,9], uw:[3], scnu:[7,8]},
     altZh:'角色与情境构建、专家验证及评测样例生成流程。',
     descriptionZh:'智能体能否根据角色的记忆预测其下一步行动？HEART-Bench 隐去角色的性格档案，在 64 个情境中对 11 个角色进行测试。',
     image:'heart-overview.png', dimensions:[2020,969],
@@ -165,12 +208,49 @@ function citation(paper) {
 function authorName(author) {
   const name = escapeHTML(author.replace('*', ''));
   const mark = author.endsWith('*') ? '<sup>*</sup>' : '';
-  return name === 'Chenxu Zhang' ? '<strong>' + name + mark + '</strong>' : name + mark;
+  const tag = name === 'Chenxu Zhang' ? 'strong' : 'span';
+  return '<' + tag + '>' + name + mark + '</' + tag + '>';
+}
+
+// Each institution is included once, even when several authors share it.
+function affiliationRow(paper) {
+  if (!paper.affiliations) return '';
+  const entries = Object.entries(paper.affiliations);
+  const mark = key => {
+    const file = key === 'imperial' ? 'imperial.svg' : 'affiliations/' + key + '.png';
+    return `<img src="assets/logos/${file}" alt="" width="18" height="18" loading="lazy">`;
+  };
+  const labels = entries.slice(0, 4).map(([key], i) => {
+    const [name, , zh] = institutions[key];
+    return `<span class="org-name" data-position="${i+1}">${mark(key)}<span data-zh="${escapeHTML(zh)}">${escapeHTML(name)}</span></span>`;
+  }).join('');
+  const rows = entries.map(([key, indices]) => {
+    const [,name, ,zh] = institutions[key];
+    const authors = indices.map(i => escapeHTML(paper.authors[i-1].replace('*',''))).join(', ');
+    return `<li>${mark(key)}<div><span data-zh="${escapeHTML(zh)}">${escapeHTML(name)}</span>
+      <span class="org-authors" lang="en">${authors}</span></div></li>`;
+  }).join('');
+  const source = paper.affiliationSource === 'OpenReview'
+    ? `<a class="org-source" href="${paperURL(paper)}" data-zh="查看 OpenReview 所列作者单位 ↗">Affiliations listed on OpenReview ↗</a>`
+    : '';
+  const more = n => entries.length > n ? '+' + (entries.length - n) : '';
+  return `<details class="paper-orgs">
+    <summary>
+      <span class="sr-only" data-zh="作者单位，${entries.length} 家">Author affiliations, ${entries.length} institutions</span>
+      ${labels}
+      <span class="org-more" aria-hidden="true">
+        <span class="more-wide">${more(4)}</span><span class="more-narrow">${more(3)}</span><span class="more-small">${more(2)}</span>
+        <svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 6 5 5 5-5"/></svg>
+      </span>
+    </summary>
+    <div class="org-panel"><ul>${rows}</ul>${source}</div>
+  </details>`;
 }
 
 const paperList = document.querySelector('#papers');
 const icon = {
   paper: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h6"/></svg>',
+  arxiv: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 15 16M5 20 19 4M3 10l7 8"/></svg>',
   pdf: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>',
   code: '<img src="assets/logos/github.svg" alt="" width="15" height="15">',
   cite: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H7c-1 0-2 1-2 3v3q0 3-3 3 3 0 3 3v3c0 2 1 3 2 3h2M15 3h2c1 0 2 1 2 3v3q0 3 3 3-3 0-3 3v3c0 2-1 3-2 3h-2"/></svg>',
@@ -178,14 +258,14 @@ const icon = {
   copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>'
 };
 
-paperList.innerHTML = papers.map(p => {
+function renderPaper(p) {
   const title = escapeHTML(p.title);
   const paperUrl = paperURL(p);
   const pdfUrl = p.forum ? 'https://openreview.net/pdf?id=' + p.forum : 'https://arxiv.org/pdf/' + p.id;
   const status = p.doi ? '<span data-zh="已发表">Published</span>' : '<span data-zh="已录用">Accepted</span>';
   const venueLine = p.venue
     ? `<strong class="venue">${escapeHTML(p.venue.short)}</strong> ${status}`
-    : `<em data-zh="arXiv 预印本">arXiv preprint</em> <span aria-hidden="true">·</span> <time datetime="20${p.id.slice(0, 2)}-${p.id.slice(2, 4)}">${p.month}</time>`;
+    : `<time datetime="20${p.id.slice(0, 2)}-${p.id.slice(2, 4)}">${p.month}</time>`;
   return `<article class="paper" id="${p.key}">
     <div class="paper-image">
       <button class="overview-button" type="button" data-overview="${p.key}" aria-label="Enlarge overview: ${title}" data-zh-label="放大论文概览图：${title}">
@@ -197,15 +277,18 @@ paperList.innerHTML = papers.map(p => {
     <div class="paper-content">
       <h3 class="paper-title" lang="en"><a href="${paperUrl}">${title}</a></h3>
       <p class="authors" lang="en">${p.authors.map(authorName).join(', ')}</p>
-      <p class="paper-date">${venueLine}</p>
-      <div class="paper-links">
-        ${p.forum ? `<a href="${paperUrl}">${icon.paper}OpenReview</a>` : `<a href="${paperUrl}" data-zh="{0}论文">${icon.paper}Paper</a>`}
-        <a href="${pdfUrl}">${icon.pdf}PDF</a>
-        ${(p.forum || p.doi) && p.id ? `<a href="https://arxiv.org/abs/${p.id}">arXiv</a>` : ''}
-        ${p.code ? `<a href="${p.code}" data-zh="{0}代码">${icon.code}Code</a>` : ''}
-        <button class="citation-toggle" type="button" aria-expanded="false" aria-controls="cite-${p.key}">${icon.cite}BibTeX</button>
-      </div>
+      ${affiliationRow(p)}
       <p class="paper-desc" data-zh="${escapeHTML(p.descriptionZh)}">${escapeHTML(p.description)}</p>
+      <div class="paper-footer">
+        <p class="paper-date${p.venue ? ' peer-reviewed' : ''}">${venueLine}</p>
+        <div class="paper-links">
+          ${p.forum ? `<a href="${paperUrl}">${icon.paper}OpenReview</a>` : `<a href="${paperUrl}">${icon.paper}${p.doi ? 'ACM' : 'arXiv'}</a>`}
+          <a href="${pdfUrl}">${icon.pdf}PDF</a>
+          ${(p.forum || p.doi) && p.id ? `<a href="https://arxiv.org/abs/${p.id}">${icon.arxiv}arXiv</a>` : ''}
+          ${p.code ? `<a href="${p.code}" data-zh="{0}代码">${icon.code}Code</a>` : ''}
+          <button class="citation-toggle" type="button" aria-expanded="false" aria-controls="cite-${p.key}">${icon.cite}BibTeX</button>
+        </div>
+      </div>
     </div>
     <div class="citation" id="cite-${p.key}" hidden>
       <div class="citation-top"><span data-zh="引用信息">Bibliographic citation</span><button type="button" class="copy" data-zh="{0} 复制 BibTeX">${icon.copy} Copy BibTeX</button></div>
@@ -213,7 +296,20 @@ paperList.innerHTML = papers.map(p => {
       <span class="copy-status" role="status"></span>
     </div>
   </article>`;
-}).join('');
+}
+
+// Stable grouping keeps new preprints below the peer-reviewed papers.
+const published = papers.filter(paper => paper.venue);
+const preprints = papers.filter(paper => !paper.venue);
+function renderGroup(entries, name, zh) {
+  if (!entries.length) return '';
+  return `<div class="publication-group" role="group" aria-label="${name}" data-zh-label="${zh}">
+    <div class="group-label"><span data-zh="${zh}">${name}</span><span class="group-count">${entries.length}</span></div>
+    ${entries.map(renderPaper).join('')}
+  </div>`;
+}
+paperList.innerHTML = renderGroup(published, 'Peer-reviewed', '已录用与已发表') +
+  renderGroup(preprints, 'Preprints', '预印本');
 
 const viewButtons = document.querySelectorAll('.paper-tools .view-switch button');
 function switchView(view) {
