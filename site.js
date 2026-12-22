@@ -182,7 +182,7 @@ const papers = [
 // Projects have their own public pages. An optional arXiv ID enables the Paper link.
 const projects = [
   {
-    key:'rsi-kernel', project:'https://tasselszcx.github.io/RSI-Kernel/',
+    key:'rsi-kernel', id:'2612.33075', project:'https://tasselszcx.github.io/RSI-Kernel/',
     blog:'https://tasselszcx.github.io/RSI-Kernel/blog/',
     title:'RSI-Kernel: Understanding the “Recursive” in Recursive Self-Improvement: Lessons from Automated Kernel Optimization',
     authors:['Chenxu Zhang','Jianchao Tan','Jiayu Qin','Pingwei Sun','Zixu Jiang','Yuxuan Sun','Haolin Chu','Jiacheng Li','Qunchao Lin','Tao Zhang','Shipeng Bai','Chao Zhang','Kefeng Zhang','Yuchen Xie','Xunliang Cai'],
@@ -195,7 +195,7 @@ const projects = [
     descriptionZh:'下一代智能体能继承上一代的优化经验吗？RSI-Kernel 在真实硬件上验证算子改动，再从成功和失败的尝试中提炼规则，指导下一轮搜索。'
   },
   {
-    key:'memdelta', project:'https://tasselszcx.github.io/MemDelta/',
+    key:'memdelta', id:'2612.32931', project:'https://tasselszcx.github.io/MemDelta/',
     code:'https://github.com/Tasselszcx/MemDelta', models:'https://huggingface.co/Tassels-zcx/MemDelta',
     title:'MemDelta: Learning Long-Term Parametric Memory for LLM Agents through Selective Delta-Rule Updates',
     authors:['Chenxu Zhang','Weihan Peng','Pingwei Sun','Jianchao Tan','Han Luo','Xincheng Wei','Jiaxin Guo','Yiyan Peng','Kefeng Zhang','Yuchen Xie','Xunliang Cai'],
